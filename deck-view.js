@@ -29,7 +29,7 @@ function renderDeck(shown){
  if(deckMode)paintDeck();
 }
 function setDeckView(enabled){
- stopDeckMotion();deckMode=enabled;
+ stopDeckMotion();deckMode=enabled;window.barDeckActive=enabled;
  viewGrid.setAttribute('aria-pressed',String(!enabled));viewDeck.setAttribute('aria-pressed',String(enabled));
  // First unfiltered visit opens at the ace of hearts; active filters are respected.
  if(enabled&&!deckVisited&&search.value.trim()===''&&[spiritSelect,suitSelect,styleSelect].every(s=>s.value==='all'))suitSelect.value='♥';

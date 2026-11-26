@@ -21,7 +21,7 @@ function paintWheel(){
   const [x,y]=point(216,mid).split(',');
   return '<g data-pocket="'+n+'"><path d="'+path+'" fill="'+color+'" fill-opacity=".91" stroke="#c3a16b" stroke-width="1.3"/><path d="M'+point(200,a)+' A200,200 0 0 1 '+point(200,b)+'" fill="none" stroke="#c3a16b" stroke-width="1"/><text x="'+x+'" y="'+y+'" dy=".35em" text-anchor="middle">'+n+'</text></g>';
  }).join('');
- wheel.innerHTML='<img class="wheel-painting" src="images/roulette-watercolor.webp" alt="" draggable="false"><svg class="wheel-pockets" viewBox="0 0 600 600" aria-hidden="true">'+sectors+'<circle cx="300" cy="300" r="235" fill="none" stroke="#d2b37d" stroke-width="2.5"/><circle cx="300" cy="300" r="155" fill="none" stroke="#d2b37d" stroke-width="2.5"/></svg>';
+ wheel.innerHTML='<img class="wheel-painting" src="../optimized/coffee/images/roulette-watercolor.webp?v=1" width="1100" height="1100" fetchpriority="high" decoding="async" alt="" draggable="false"><svg class="wheel-pockets" viewBox="0 0 600 600" aria-hidden="true">'+sectors+'<circle cx="300" cy="300" r="235" fill="none" stroke="#d2b37d" stroke-width="2.5"/><circle cx="300" cy="300" r="155" fill="none" stroke="#d2b37d" stroke-width="2.5"/></svg>';
 }
 paintWheel();
 let currentAngle=0,busy=false;
@@ -34,7 +34,7 @@ motionNote();motion.addEventListener('change',motionNote);
 motionPreference.addEventListener('change',e=>{motion.checked=!e.matches;motionNote();});
 function showDrink(c){
  result.textContent='Your cup: '+c.name+' · pocket '+c.number;
- winner.innerHTML='<button class="coffee-card pocket-'+c.color+'" data-winner="'+c.id+'" aria-label="Find '+esc(c.name)+' in the coffee menu"><span class="number">'+String(c.number).padStart(2,'0')+' ◆ YOUR LUCKY CUP</span>'+art(c)+'<h3>'+esc(c.name)+'</h3><p>'+esc(window.CAFE_DETAILS[c.id].expect)+'</p><span class="winner-link">Find this card in the menu ↗</span></button>';
+ winner.innerHTML='<button class="coffee-card pocket-'+c.color+'" data-winner="'+c.id+'" aria-label="Find '+esc(c.name)+' in the coffee menu"><span class="number">'+String(c.number).padStart(2,'0')+' ◆ YOUR LUCKY CUP</span>'+art(c,true)+'<h3>'+esc(c.name)+'</h3><p>'+esc(window.CAFE_DETAILS[c.id].expect)+'</p><span class="winner-link">Find this card in the menu ↗</span></button>';
  winner.hidden=false;
 }
 // Explicit frames avoid transform-transition coalescing and matrix interpolation differences.
@@ -67,7 +67,7 @@ spin.addEventListener('click',()=>{
  animateBall(from,currentAngle,motion.checked?4400:0,()=>{showDrink(c);busy=false;spin.disabled=false;motion.disabled=false;});
 });
 document.querySelector('#clear').addEventListener('click',()=>{exclusions.querySelectorAll('input').forEach(el=>el.checked=false);});
-function art(c){return c.artwork?'<img src="'+esc(c.artwork)+'" alt="Vintage illustration of '+esc(c.name)+'" loading="lazy">':'<div class="coffee-placeholder" role="img" aria-label="Illustration coming later"><span>✦</span><strong>☕</strong><small>ILLUSTRATION<br>COMING SOON</small><span>✦</span></div>';}
+function art(c,eager=false){return c.artwork?'<img src="'+esc(ArtworkImage.url(c.artwork))+'" alt="Vintage illustration of '+esc(c.name)+'" ' + ArtworkImage.attributes(eager) + '>':'<div class="coffee-placeholder" role="img" aria-label="Illustration coming later"><span>✦</span><strong>☕</strong><small>ILLUSTRATION<br>COMING SOON</small><span>✦</span></div>';}
 const menuSearch=document.querySelector('#search'),typeFilter=document.querySelector('#type'),baseFilter=document.querySelector('#base');
 const flavourFilter=document.querySelector('#flavour');
 flavourFilter.innerHTML+=[...new Set(Object.values(window.CAFE_MENU).flatMap(m=>m.tags))].sort().map(t=>'<option>'+esc(t)+'</option>').join('');
@@ -98,9 +98,8 @@ function render(){
  stage.innerHTML='';if(swipeMode)paintHand();
  document.querySelector('#coffee-empty').hidden=hand.length!==0;
  document.querySelector('#coffee-count').textContent=hand.length+' OF '+drinks.length+' COFFEES';
- const active=[typeFilter,baseFilter,flavourFilter].filter(el=>el.value!=='all').map(el=>el.options[el.selectedIndex].textContent);
- if(q)active.push('“'+menuSearch.value.trim()+'”');
- document.querySelector('#cafe-active').textContent=active.join(' · ');
+ const active=[typeFilter,baseFilter,flavourFilter,menuSearch].filter(el=>el===menuSearch?q:el.value!=='all');
+ document.querySelector('#cafe-active').innerHTML=active.map(el=>'<button type="button" data-remove-filter="'+el.id+'">'+esc(el===menuSearch?el.value:el.options[el.selectedIndex].textContent)+' ×</button>').join('');
  clearMenu.hidden=active.length===0;
 }
 function resetMenu(){flavourFilter.value='all';menuSearch.value='';typeFilter.value='all';baseFilter.value='all';render();}
@@ -138,7 +137,7 @@ stage.addEventListener('pointercancel',()=>{swipeStart=null;});
 function openRecipe(id){
  const c=drinks.find(x=>x.id===id);if(!c)return;
  const d=window.CAFE_DETAILS[id],source=d.source||['Recipe background',c.source];
- document.querySelector('#detail').innerHTML='<p class="eyebrow">THE MIDNIGHT CAFÉ · POCKET '+c.number+'</p><h2 id="coffee-title">'+esc(c.name)+'</h2><p class="recipe-yield">'+esc(coffeeYield(c))+'</p><div class="coffee-flip-tools"><span id="face-status" role="status">Front · at a glance</span><button id="flip-coffee" aria-controls="coffee-front coffee-back" aria-pressed="false">Flip card · full recipe ↻</button></div><section id="coffee-front" class="coffee-face" aria-label="Recipe card front"><div class="illustrated-detail">'+art(c)+'<div class="compact-detail"><h3>In the cup</h3><ul class="coffee-ingredients">'+c.measure.split(';').map(s=>'<li>'+esc(s.trim())+'</li>').join('')+'</ul></div></div><section class="short-method"><h3>The Ritual</h3><p>'+esc(c.method)+'</p></section><p class="recipe-note">Barista’s note — '+esc(d.expect)+'</p></section><section id="coffee-back" class="coffee-face coffee-back" aria-label="Recipe card back" hidden><p class="back-ornament">✦ ◆ ✦</p><h3>The Ritual · step by step</h3><p class="equipment">'+esc(d.equipment)+'</p><ol>'+d.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><aside><h4>Technique</h4><p>'+esc(d.technique)+'</p></aside><aside><h4>What to expect</h4><p>'+esc(d.expect)+'</p></aside><p class="recipe-note">House preparation; ratios and flavored variations are our menu’s starting points. The reference explains the recipe or underlying technique.</p><a class="source-link" href="'+esc(source[1])+'" target="_blank" rel="noopener noreferrer">'+esc(source[0])+' ↗</a></section>';
+ document.querySelector('#detail').innerHTML='<p class="eyebrow">THE MIDNIGHT CAFÉ · POCKET '+c.number+'</p><h2 id="coffee-title">'+esc(c.name)+'</h2><p class="recipe-yield">'+esc(coffeeYield(c))+'</p><div class="coffee-flip-tools"><span id="face-status" role="status">Front · at a glance</span><button id="flip-coffee" aria-controls="coffee-front coffee-back" aria-pressed="false">Flip card · full recipe ↻</button></div><section id="coffee-front" class="coffee-face" aria-label="Recipe card front"><div class="illustrated-detail">'+art(c,true)+'<div class="compact-detail"><h3>In the cup</h3><ul class="coffee-ingredients">'+c.measure.split(';').map(s=>'<li>'+esc(s.trim())+'</li>').join('')+'</ul></div></div><section class="short-method"><h3>The Ritual</h3><p>'+esc(c.method)+'</p></section><p class="recipe-note">Barista’s note — '+esc(d.expect)+'</p></section><section id="coffee-back" class="coffee-face coffee-back" aria-label="Recipe card back" hidden><p class="back-ornament">✦ ◆ ✦</p><h3>The Ritual · step by step</h3><p class="equipment">'+esc(d.equipment)+'</p><ol>'+d.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><aside><h4>Technique</h4><p>'+esc(d.technique)+'</p></aside><aside><h4>What to expect</h4><p>'+esc(d.expect)+'</p></aside><p class="recipe-note">House preparation; ratios and flavored variations are our menu’s starting points. The reference explains the recipe or underlying technique.</p><a class="source-link" href="'+esc(source[1])+'" target="_blank" rel="noopener noreferrer">'+esc(source[0])+' ↗</a></section>';
  RecipeUnits.reset(dialog);RecipeUnits.install(document.querySelector('#detail'));
  const flip=document.querySelector('#flip-coffee');
  flip.addEventListener('click',()=>{
@@ -150,9 +149,10 @@ function openRecipe(id){
   dialog.scrollTop=0;
  });
  dialog.showModal();
+ dialog.scrollTop=0;dialog.querySelector('.close').focus({preventScroll:true});
 }
 dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();});
 winner.addEventListener('click',e=>{
  const b=e.target.closest('[data-winner]');if(!b)return;
  SelectedCard.set('cafe',b.dataset.winner);swipeMode=false;document.querySelector('#cafe-grid').setAttribute('aria-pressed','true');document.querySelector('#cafe-swipe').setAttribute('aria-pressed','false');resetMenu();
@@ -163,3 +163,5 @@ winner.addEventListener('click',e=>{
 });
 const topBtn=document.querySelector('#to-top');window.addEventListener('scroll',()=>topBtn.classList.toggle('visible',scrollY>320),{passive:true});topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
 render();
+
+document.querySelector('#cafe-active').addEventListener('click',e=>{const b=e.target.closest('[data-remove-filter]');if(!b)return;const input=document.getElementById(b.dataset.removeFilter);input.value=input===menuSearch?'':'all';render();input.focus({preventScroll:true});});

@@ -15,8 +15,9 @@ window.RecipeUnits=(()=>{
  function install(root){
   const dialog=root.closest('dialog');let unit=state.get(dialog)||'metric';
   const controls=document.createElement('div');controls.className='measurement-switch';controls.setAttribute('role','group');controls.setAttribute('aria-label','Recipe measurement system');
-  controls.innerHTML='<button type="button" data-system="metric">Metric</button><button type="button" data-system="us">US</button><small>US conversions are approximate; oz means weight, fl oz means volume.</small>';
+  controls.innerHTML='<button type="button" data-system="metric">Metric</button><button type="button" data-system="us">US</button>';
   root.querySelector('h2').after(controls);
+  RecipeDialog.prepare(root);
   const originals=[];const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
   while(node=walker.nextNode())if(!controls.contains(node)&&!node.parentElement.closest('button,a'))originals.push([node,node.nodeValue]);
   const apply=()=>{for(const [node,text] of originals)node.nodeValue=unit==='us'?convert(text):text;controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.system===unit)));};
