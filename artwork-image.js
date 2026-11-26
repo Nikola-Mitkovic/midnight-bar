@@ -5,9 +5,9 @@ window.ArtworkImage={
  url(path){
   if(!path||/^(?:https?:|data:|blob:)/.test(path))return path;
   const room=document.body.dataset.room;
-  const prefix=room==='bar'?'':'../';
+  const prefix='../';
   const folder=room==='bar'?'':room==='cafe'?'coffee/':'snack/';
-  if(!this.sources.has(folder+path.split('?')[0]))return path;
+  if(!this.sources.has(folder+path.split('?')[0]))return room==='bar' && !path.startsWith('/') ? prefix+path : path;
   return prefix+'optimized/'+folder+path.split('?')[0].replace(/\.[^.]+$/,'.webp')+'?v=1';
  },
  attributes(eager=false){return ' width="960" height="960" decoding="async" loading="'+(eager?'eager':'lazy')+'"'+(eager?' fetchpriority="high"':'');}

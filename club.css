@@ -1,0 +1,204 @@
+* {
+  box-sizing:border-box;
+}
+html {
+  color-scheme:dark;
+  background:#201c19;
+}
+body {
+  margin:0;
+  min-height:100vh;
+  color:#f5e8ca;
+  background:radial-gradient(ellipse at 50% 0,#795e3940,transparent 65%),repeating-linear-gradient(93deg,transparent 0 88px,#dca96708 90px,#0002 92px),linear-gradient(120deg,#201d19,#29221d 55%,#191918);
+  font-family:Georgia,serif;
+}
+main {
+  max-width:1390px;
+  margin:auto;
+  padding:clamp(30px,5vw,80px) clamp(18px,5vw,78px) 60px;
+}
+header {
+  text-align:center;
+  margin-bottom:clamp(30px,4vw,56px);
+}
+.monogram {
+  display:inline-grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  border:3px double #bd9b66;
+  border-radius:50%;
+  font:italic 30px Georgia;
+  color:#d5b580;
+}
+h1 {
+  font-size:clamp(48px,7vw,99px);
+  font-weight:400;
+  letter-spacing:-.055em;
+  line-height:1;
+  margin:18px 0;
+}
+header p {
+  font:italic clamp(16px,2vw,22px) Georgia;
+  color:#cfbea1;
+}
+section {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));
+  gap:clamp(16px,2vw,30px);
+}
+.door {
+  --tone:#522838;
+  display:flex;
+  flex-direction:column;
+  color:inherit;
+  text-decoration:none;
+  background:linear-gradient(135deg,var(--tone),#191817);
+  border:4px double #ac8957;
+  padding:12px;
+  border-radius:45% 45% 7px 7px / 13% 13% 7px 7px;
+  box-shadow:0 12px 26px #0006,inset 0 0 25px #0005;
+}
+.cafe {
+  --tone:#224936;
+}
+.snack {
+  --tone:#63422c;
+}
+.portrait {
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  position:relative;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(ellipse at top,#fff5d9,#e5cfaa);
+  border:2px solid #ba9b69;
+  border-radius:inherit;
+  height:clamp(170px,17vw,235px);
+  overflow:hidden;
+}
+.portrait img {
+  width:84%;
+  height:92%;
+  object-fit:contain;
+}
+.portrait span,.portrait i {
+  position:absolute;
+  font:24px Georgia;
+  color:var(--tone);
+  left:12px;
+  bottom:10px;
+}
+.portrait i {
+  left:auto;
+  right:12px;
+  top:12px;
+  bottom:auto;
+}
+.inscription {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  padding:24px 10px 8px;
+}
+.inscription small {
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  color:#d8ba86;
+  font:600 10px/1.6 Arial;
+}
+h2 {
+  font-size:clamp(30px,3vw,44px);
+  font-weight:normal;
+  margin:9px 0;
+}
+.inscription p {
+  font:italic 16px/1.6 Georgia;
+  color:#ded1bb;
+  margin:0 0 22px;
+}
+.enter {
+  margin-top:auto;
+  border-top:1px solid #ac895777;
+  padding-top:17px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  align-items:center;
+}
+.enter b {
+  color:#efd098;
+  font:600 13px Arial;
+}
+.enter em {
+  color:#c8b597;
+  font:12px Georgia;
+}
+.door:hover,.door:focus-visible {
+  border-color:#f4d69f;
+  box-shadow:0 12px 30px #0008,0 0 16px #d8b47326;
+}
+.door:focus-visible,.skip:focus {
+  outline:3px solid #ffe1a2;
+  outline-offset:4px;
+}
+.skip {
+  position:absolute;
+  left:10px;
+  top:-100px;
+}
+.skip:focus {
+  top:10px;
+  background:#211e19;
+  padding:12px;
+  color:white;
+}
+@media(max-width:620px) {
+  main {
+    max-width:450px;
+  }
+  .portrait {
+    height:175px;
+  }
+  .inscription {
+    padding:18px 9px 6px;
+  }
+  h1 {
+    font-size:clamp(42px,11vw,62px);
+  }
+}
+/* Game-table details sit behind the watercolors, like marks on vintage stock. */
+.portrait img {
+  position:relative;
+  z-index:1;
+}
+.portrait::before {
+  content:"";
+  position:absolute;
+  opacity:.19;
+  pointer-events:none;
+}
+.bar .portrait::before {
+  width:30%;
+  height:70%;
+  left:3%;
+  bottom:-30%;
+  border:4px double #75364a;
+  border-radius:8px;
+  transform:rotate(-24deg);
+  box-shadow:5px 4px #f0dfbf,6px 5px #75364a;
+}
+.cafe .portrait::before {
+  width:45%;
+  aspect-ratio:1;
+  right:-18%;
+  bottom:-29%;
+  border:5px double #805c28;
+  border-radius:50%;
+  background:repeating-conic-gradient(#395a41 0 9deg,#925640 9deg 18deg);
+  mask-image:radial-gradient(circle,transparent 43%,black 44%);
+}
+.snack .portrait::before {
+  inset:auto 0 0;
+  height:28%;
+  background:repeating-conic-gradient(from 168deg at 50% 0,#845236 0 24deg,transparent 24deg 360deg) 0 0 / 36px 100%;
+}

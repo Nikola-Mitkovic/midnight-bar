@@ -230,8 +230,8 @@ body .collection-header nav  {
   justify-content: flex-end;
 }
 body .collection-header .room-navigation  {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 body .room-navigation .room-door  {
@@ -738,3 +738,7 @@ body :is(#active-filters, #cafe-active) button  {
   background: var(--room-dark);
   color: rgb(255, 240, 205);
 }
+
+body a.to-club { --door-light:#45403a; --door-dark:#211f1d; }
+@media(max-width:600px){body .collection-header .room-navigation {display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));} body .room-navigation a.room-door{display:flex}}
+@media(max-width:359px){body[data-room="bar"] .hero{grid-template-columns:minmax(0,1fr)}body[data-room="bar"] .hero-art{min-width:0;justify-items:center}body[data-room="bar"] .featured-card,body[data-room="bar"] .ghost-card{max-width:77vw}}

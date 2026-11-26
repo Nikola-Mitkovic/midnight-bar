@@ -1,30 +1,23 @@
-# The Midnight Bar — Full deck & swipe edition
+# The Midnight Club
 
-54 distinct cocktails. All 52 cards across diamonds, clubs, spades, and hearts include individual watercolor PNG illustrations and two-sided researched recipe cards. The 6♥ duplicate Moscow Mule is now Painkiller; 2♦ remains Moscow Mule. Both jokers now have matching watercolor art; their existing photographed-card recipes remain unchanged.
+Serve the repository root with a static server (for example, `python -m http.server`). Publish the whole repository from the existing GitHub Pages source.
 
-## Install this update on GitHub
+| Route beneath /midnight-bar/ | Destination |
+| --- | --- |
+| ./ | Club entrance |
+| bar/ | Cocktail card room |
+| coffee/ | Coffee roulette |
+| snack/ | Dessert backgammon |
 
-Extract the ZIP and upload its contents into the same repository folder that already contains `index.html`. Replace the existing files and ADD the new files/folder. Do not upload only the original three files for this update.
+Printed QR codes permanently point to `/midnight-bar/#menu`. The entrance accepts this URL at the top. Legacy root fragments #deck and #story forward to the Bar. Each room owns its own #menu.
 
-Required website files:
+Bar scripts, styles and artwork masters live at repository level. Its HTML loads them through ../. Shared artwork-image.js resolves optimized display copies relative to the project and preserves local master paths for custom art. Keep all folders together when deploying.
 
-- `index.html`
-- `styles.css`
-- `app.js`
-- **`deck-view.js` — new, required for swipe browsing**
-- **`hero.js` — new, required for the shuffling landing card**
-- **`recipes.js` — new, required**
-- **`artwork.js` — new, required**
-- **`illustrations.js` — new, required**
-- **`images/` — new, artwork location** (includes all 54 illustrations)
-
-You can upload the documentation and reference exports too. Commit to your existing Pages branch, normally `main`, and wait for deployment. Keep the filenames and folder structure intact; do not nest the files inside an extra folder. Your URL stays https://nikola-mitkovic.github.io/midnight-bar/ . The assistant has not uploaded this update.
-
-The new HTML uses `?v=8` links to avoid serving old scripts/styles. If the page looks stale after deployment, refresh or try a private tab. For future changes, increment relevant script versions in `index.html` if necessary.
+To add a room, create its directory, add a linked doorway to the entrance, and add its destination to the room navigation lists in the same order. Mark only the current room with aria-current="page". The layouts wrap as rooms are added.
 
 ## Change artwork yourself
 
-Upload an image to the `images` folder using a listed filename, for example `images/old-fashioned.png`. That image is automatically used everywhere the drink appears. Replace it with a new file of the same name whenever you want. Missing or unreadable images show the original SVG art, with no broken-image icon. Files are lazy-loaded on menu cards.
+Upload an image to the `images` folder using a listed filename, for example `images/old-fashioned.png`. For a drink listed in artwork-image.js, also replace its display copy under optimized/images/ and update its cache version. Missing or unreadable images show the original SVG art, with no broken-image icon. Files are lazy-loaded on menu cards.
 
 See **ARTWORK-GUIDE.md** for all 54 filenames, image preparation tips, PNG/JPEG overrides, optional cache versions, and how to keep an individual drink on SVG. All 54 PNG illustrations are included. SVG art remains available as a fallback if a file is missing or unreadable.
 
@@ -76,7 +69,7 @@ The new `games/deck.js` is an isolated foundation for deck creation, shuffle, pl
 
 ## Swipe the deck
 
-Choose **Swipe the deck** beside **Card grid**, or **Browse the deck** in the navigation. The first unfiltered visit starts at A♥. Suit buttons start a fresh ace-to-king hand; Jokers offers the two wild cards. All cards includes the complete deck. Swipe left to go forward and right to go back, or use Previous / Next. Left/right keyboard arrows work while the card area is focused. The hand stops at its first and last card rather than wrapping.
+Choose **Swipe the deck** beside **Card grid**, or **Browse the deck** in the navigation. The first unfiltered visit starts at A♥. The suit filter selects an ace-to-king hand or the two Jokers. All cards includes the complete deck. Swipe left to go forward and right to go back, or use Previous / Next. Left/right keyboard arrows work while the card area is focused. The hand stops at its first and last card rather than wrapping.
 
 The same search, spirit, suit, and flavor filters shape the hand. Filters combine, so choose All cards before filtering across suits. Changing a filter starts at the first matching card. Switching between grid and swipe views preserves filters. Discover the recipe opens the existing recipe dialog; close it to continue from the same card.
 
