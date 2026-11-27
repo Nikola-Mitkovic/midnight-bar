@@ -28,7 +28,7 @@ const bites = [
     "storage": "Keep the fish refrigerated until assembly. For higher-risk guests use canned salmon instead of refrigerated smoked fish.",
     "note": "A twist of dill makes a very fine feather in a cap.",
     "source": "https://www.waitrose.com/ecom/recipe/smoked-salmon-blinis",
-    "image": "images/smoked-salmon-blinis.svg"
+    "image": "images/smoked-salmon-blinis.png"
   },
   {
     "id": "devilled-eggs",
@@ -58,7 +58,7 @@ const bites = [
     "storage": "Cover and chill until serving.",
     "note": "A little mustard keeps polite company interesting.",
     "source": "https://www.bbcgoodfood.com/recipes/devilled-eggs",
-    "image": "images/devilled-eggs.svg"
+    "image": "images/devilled-eggs.png"
   },
   {
     "id": "pate-crostini",
@@ -88,7 +88,7 @@ const bites = [
     "storage": "Assemble just before serving and refrigerate the pâté promptly.",
     "note": "The cornichon earns its place at the table.",
     "source": "https://www.bbcgoodfood.com/recipes/chicken-liver-pate",
-    "image": "images/pate-crostini.svg"
+    "image": "images/pate-crostini.png"
   },
   {
     "id": "whipped-feta-honey-toasts",
@@ -119,7 +119,7 @@ const bites = [
     "storage": "Chill the spread separately and dress the bread at the last minute.",
     "note": "Honey is best dealt with a light hand.",
     "source": "https://www.aedairy.com/recipes/whipped-feta/",
-    "image": "images/whipped-feta-honey-toasts.svg"
+    "image": "images/whipped-feta-honey-toasts.png"
   },
   {
     "id": "caprese-skewers",
@@ -149,7 +149,7 @@ const bites = [
     "storage": "Keep covered and chilled until needed.",
     "note": "Three colours suffice for this house flag.",
     "source": "https://www.thekitchn.com/caprese-skewers-recipe-23667362",
-    "image": "images/caprese-skewers.svg"
+    "image": "images/caprese-skewers.png"
   },
   {
     "id": "mini-sausage-rolls",
@@ -178,7 +178,7 @@ const bites = [
     "storage": "Serve warm. Refrigerate leftovers within two hours.",
     "note": "One for each hand would spoil your aim.",
     "source": "https://www.bbcgoodfood.com/recipes/mini-sausage-rolls",
-    "image": "images/mini-sausage-rolls.svg"
+    "image": "images/mini-sausage-rolls.png"
   },
   {
     "id": "gruyere-gougeres",
@@ -208,7 +208,7 @@ const bites = [
     "storage": "Serve fresh or re-crisp briefly in a hot oven.",
     "note": "A remarkably airy use of excellent cheese.",
     "source": "https://www.greatbritishchefs.com/recipes/gruyere-gougeres-recipe",
-    "image": "images/gruyere-gougeres.svg"
+    "image": "images/gruyere-gougeres.png"
   },
   {
     "id": "mushroom-tartlets",
