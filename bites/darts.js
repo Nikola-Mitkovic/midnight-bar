@@ -1,7 +1,20 @@
 'use strict';
 const sectors = [20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
 const board = $('#target');
-let assignments = bites.slice();
+const assignments = Object.fromEntries(Object.keys(boardCollections).map(region =>
+ [region, bites.filter(recipe => recipe.region === region)]
+));
+const ringRadius = {single:132, double:164, triple:101, bull:0};
+let manualRing = 'single';
+let manualNumber = 20;
+const regionPicker = $('.region-picker');
+function showRing(ring) {
+ manualRing = ring;
+ for (const button of regionPicker.querySelectorAll('[data-ring]')) {
+  button.setAttribute('aria-pressed', String(button.dataset.ring === ring));
+ }
+ $('#sector').disabled = ring === 'bull';
+}
 let throwing = false;
 
 function xy(angle, radius) {
@@ -35,8 +48,12 @@ function suggest(recipe,heading) {
  $('#board-pick button').onclick=()=>revealRecipe(recipe.id);
 }
 function announce(number,mult,bull) {
- const recipe=bull?assignments[Math.floor(Math.random()*20)]:assignments[number-1];
- const label=bull?'House selection · '+bull+' points':['','Single','Double','Triple'][mult]+' '+number+' · '+number*mult+' points';
+ const region = bull ? 'bull' : ['','single','double','triple'][mult];
+ const recipe = bull ? assignments.bull[0] : assignments[region][number-1];
+ if (!bull) manualNumber = number;
+ $('#sector').value = String(manualNumber);
+ showRing(region);
+ const label=bull?'Bullseye Special · '+bull+' points':['','Single','Double','Triple'][mult]+' '+number+' · '+number*mult+' points';
  $('#score').textContent=label+' · '+recipe.name;
  suggest(recipe,label);
 }
@@ -48,22 +65,33 @@ function landing(angle,radius,animate) {
  const mult=radius>=159?2:radius>=96&&radius<=106?3:1;
  $('#landing').setAttribute('transform','translate('+x+' '+y+')');
  $('#landing').setAttribute('visibility','visible');
- function finish(){throwing=false;$('#throw').disabled=$('#shuffle').disabled=$('#sector').disabled=false;announce(sectors[index],mult,bull);}
+ function finish(){throwing=false;regionPicker.disabled=false;$('#throw').disabled=$('#shuffle').disabled=$('#sector').disabled=false;announce(sectors[index],mult,bull);}
  if(!animate||motion.matches){finish();return;}
- throwing=true;$('#throw').disabled=$('#shuffle').disabled=$('#sector').disabled=true;
+ throwing=true;regionPicker.disabled=true;$('#throw').disabled=$('#shuffle').disabled=$('#sector').disabled=true;
  const flight=$('#dart').animate([{transform:'translate(-160px,105px) scale(1.8) rotate(-18deg)',opacity:0},{offset:.22,opacity:1},{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1}],{duration:740,easing:'cubic-bezier(.22,.65,.29,1)'});
  flight.finished.then(finish,finish);
 }
 function shuffleBoard() {
  if(throwing)return;
- for(let i=19;i>0;i--){const j=Math.floor(Math.random()*(i+1));[assignments[i],assignments[j]]=[assignments[j],assignments[i]];}
+ for (const ring of ['single','double','triple']) {
+  const recipes = assignments[ring];
+  for(let i=recipes.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [recipes[i],recipes[j]]=[recipes[j],recipes[i]];
+  }
+ }
  $('#landing').setAttribute('visibility','hidden');
- $('#sector').value='';$('#score').textContent='Fresh board. Each number has a new draw.';
+ $('#sector').value=String(manualNumber);$('#score').textContent='Fresh board. Each number has a new draw.';
  $('#board-pick').innerHTML='<p class="eyebrow">THE HOUSE SUGGESTS</p><p class="waiting">Your next bite awaits the first dart.</p>';
 }
 drawBoard();
-$('#sector').innerHTML='<option value="">Select a number</option>'+assignments.map((_,i)=>'<option>'+(i+1)+'</option>').join('')+'<option value="bull">Bullseye</option>';
-$('#sector').onchange=e=>{const v=e.target.value;if(v)landing(v==='bull'?0:18*sectors.indexOf(+v),v==='bull'?0:132,false);e.target.value='';};
+$('#sector').innerHTML=assignments.single.map((_,i)=>'<option>'+(i+1)+'</option>').join('');
+$('#sector').value=String(manualNumber);
+$('#sector').onchange=e=>landing(18*sectors.indexOf(Number(e.target.value)),ringRadius[manualRing],false);
+regionPicker.onclick=e=>{
+ const button=e.target.closest('[data-ring]');
+ if(button)landing(18*sectors.indexOf(manualNumber),ringRadius[button.dataset.ring],false);
+};
 board.onclick=e=>{
  if(throwing)return;
  const area=e.target.closest('[data-n],[data-bull]');if(!area)return;
@@ -72,9 +100,18 @@ board.onclick=e=>{
  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse());
  const r=Math.hypot(pt.x,pt.y);
  if(mult&&r>16&&r<169){landing((Math.atan2(pt.x,-pt.y)*180/Math.PI+360)%360,r,false);return;}
- landing(sectors.indexOf(number)*18,132,false);
+ landing(sectors.indexOf(number)*18, mult===2?164:mult===3?101:132,false);
 };
-$('#throw').onclick=()=>landing(Math.random()*360,Math.random()<.06?Math.random()*15:17+Math.sqrt(Math.random())*151,true);
+// Choose the discovery tier first, then a point strictly inside its painted band.
+$('#throw').onclick=()=>{
+ const draw=Math.random();
+ let range;
+ if(draw<.08) range=[0,15.8];
+ else if(draw<.34) range=[96.5,105.5];
+ else if(draw<.6) range=[159.5,168.5];
+ else range=Math.random()<.5?[17,95]:[107,158];
+ landing(Math.random()*360,range[0]+Math.random()*(range[1]-range[0]),true);
+};
 $('#shuffle').onclick=shuffleBoard;
-shuffleBoard();renderMenu();
+renderMenu();
 

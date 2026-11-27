@@ -31,3 +31,9 @@ body .recipe-button{background:linear-gradient(#435966,#263a47)}
 .fallback-mark{font:72px Georgia;color:#917458}
 @media(min-width:800px){.table-layout{grid-template-columns:minmax(0,1.35fr) minmax(240px,.75fr)}}
 
+
+.region-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px auto;padding:12px;border:1px solid var(--line);max-width:570px}
+.region-picker legend{padding:0 8px;color:var(--gold);font:italic 17px Georgia,serif}
+.region-picker button{background:#233643;color:var(--cream);border:1px solid #967a56;border-radius:3px;padding:10px 4px;font:17px Georgia,serif}
+.region-picker button small{display:block;margin-top:4px;font:11px Arial,sans-serif;letter-spacing:.07em}
+.region-picker button[aria-pressed=true]{background:#cfb386;color:#26221e}
