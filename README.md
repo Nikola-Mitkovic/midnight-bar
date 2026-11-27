@@ -8,6 +8,7 @@ Serve the repository root with a static server (for example, `python -m http.ser
 | bar/ | Cocktail card room |
 | coffee/ | Coffee roulette |
 | snack/ | Dessert backgammon |
+| bites/ | Savoury darts parlour |
 
 Printed QR codes permanently point to `/midnight-bar/#menu`. The entrance accepts this URL at the top. Legacy root fragments #deck and #story forward to the Bar. Each room owns its own #menu.
 

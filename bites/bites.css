@@ -1,0 +1,33 @@
+body[data-room="bites"] {
+  --night:#15212a;
+  --room-light:#445b69;
+  --room-dark:#223440;
+  --gold:#d1aa79;
+  --muted:#d2c0a9;
+  background:radial-gradient(ellipse at 72% 8%,#374b57,transparent 40rem),var(--night);
+}
+.cabinet {
+  width:min(100%,570px);
+  margin:auto;
+  position:relative;
+  padding:clamp(10px,2.5vw,26px);
+  border:7px ridge #7c5137;
+  border-radius:12px;
+  background:repeating-linear-gradient(4deg,#50312488 0 2px,transparent 3px 9px),linear-gradient(110deg,#3a251f,#774d35 45%,#42281e);
+  box-shadow:inset 0 0 0 2px #c19663,inset 0 0 22px #170f0a,0 16px 28px #080e1266;
+}
+#target {display:block;width:100%;height:auto;filter:drop-shadow(2px 6px 4px #17110eb0);touch-action:manipulation}
+#target [data-n],#target [data-bull]{cursor:pointer}
+#dart {filter:drop-shadow(2px 3px 1.5px #140d0d80)}
+.manual{display:flex;gap:12px;align-items:center;justify-content:center;color:var(--muted)}
+.manual select{padding:9px 10px;color:var(--cream);background:#233643;border:1px solid #987c5c;border-radius:4px}
+.waiting{font:italic 26px/1.5 Georgia,serif;color:var(--cream);padding:40px 16px;border-block:1px solid var(--line)}
+.dice-controls{flex-wrap:wrap;margin:18px 0}
+.board-pick{align-self:center}
+body .collection-dialog .detail-back{background:linear-gradient(130deg,#2c4350,#1b2a34);color:var(--cream)}
+.detail-back :is(.learning section,.detail-panel){background:#324752;border-color:#a47a55}
+body .snack-card{border-color:#b69670}
+body .recipe-button{background:linear-gradient(#435966,#263a47)}
+.fallback-mark{font:72px Georgia;color:#917458}
+@media(min-width:800px){.table-layout{grid-template-columns:minmax(0,1.35fr) minmax(240px,.75fr)}}
+

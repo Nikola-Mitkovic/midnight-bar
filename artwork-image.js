@@ -6,7 +6,7 @@ window.ArtworkImage={
   if(!path||/^(?:https?:|data:|blob:)/.test(path))return path;
   const room=document.body.dataset.room;
   const prefix='../';
-  const folder=room==='bar'?'':room==='cafe'?'coffee/':'snack/';
+  const folder=room==='bar'?'':room==='cafe'?'coffee/':room+'/';
   if(!this.sources.has(folder+path.split('?')[0]))return room==='bar' && !path.startsWith('/') ? prefix+path : path;
   return prefix+'optimized/'+folder+path.split('?')[0].replace(/\.[^.]+$/,'.webp')+'?v=1';
  },
