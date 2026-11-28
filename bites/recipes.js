@@ -453,7 +453,7 @@ const bites = [
     "storage": "Serve immediately in small dry bowls.",
     "note": "The quietest throw deserves the loudest snack.",
     "source": "https://www.foodnetwork.com/recipes/ellie-krieger/parmesan-paprika-popcorn-recipe-1973673",
-    "image": "images/paprika-parmesan-popcorn.svg"
+    "image": "images/paprika-parmesan-popcorn.png"
   },
   {
     "id": "mini-beef-wellington-bites",
@@ -485,7 +485,7 @@ const bites = [
     "storage": "Serve after resting. Refrigerate leftovers within two hours.",
     "note": "The grand Wellington has slipped into evening dress.",
     "source": "https://www.bbcgoodfood.com/recipes/beef-wellington",
-    "image": "images/mini-beef-wellington-bites.svg"
+    "image": "images/mini-beef-wellington-bites.png"
   },
   {
     "id": "devils-on-horseback",
@@ -513,7 +513,7 @@ const bites = [
     "storage": "Rest briefly before serving and point out the almonds and picks.",
     "note": "Of all the house devils these are the best behaved.",
     "source": "https://www.marthastewart.com/346586/devils-on-horseback",
-    "image": "images/devils-on-horseback.svg"
+    "image": "images/devils-on-horseback.png"
   },
   {
     "id": "garlic-butter-prawn-skewers",
@@ -544,7 +544,7 @@ const bites = [
     "storage": "Keep raw prawns chilled and use separate utensils for serving. Eat hot.",
     "note": "A squeeze of lemon brings the table to attention.",
     "source": "https://heas.health.vic.gov.au/recipes/garlic-and-chilli-prawn-kebabs/download/",
-    "image": "images/garlic-butter-prawn-skewers.svg"
+    "image": "images/garlic-butter-prawn-skewers.png"
   },
   {
     "id": "stuffed-mushrooms",
@@ -576,7 +576,7 @@ const bites = [
     "storage": "Serve warm in a shallow dish to catch the juices.",
     "note": "Every cap gets its own little crown.",
     "source": "https://www.bbcgoodfood.com/recipes/stuffed-mushrooms",
-    "image": "images/stuffed-mushrooms.svg"
+    "image": "images/stuffed-mushrooms.png"
   },
   {
     "id": "mini-scotch-eggs",
@@ -607,7 +607,7 @@ const bites = [
     "storage": "Serve warm or cool promptly and refrigerate. Keep chilled for a cold spread.",
     "note": "Cut one in half for the ceremonial first throw.",
     "source": "https://www.bbcgoodfood.com/recipes/scotch-eggs",
-    "image": "images/mini-scotch-eggs.svg"
+    "image": "images/mini-scotch-eggs.png"
   }
 ];
 

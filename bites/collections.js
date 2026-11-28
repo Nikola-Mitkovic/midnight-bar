@@ -40,7 +40,7 @@ bites.push(...[
     "storage": "Pass the remaining sauce separately.",
     "note": "Keep one corner of the bowl gloriously crisp.",
     "source": "https://www.bbcgoodfood.com/recipes/patatas-bravas-0",
-    "image": "images/double-engraving.svg"
+    "image": "images/patatas-bravas.png"
   },
   {
     "id": "chorizo-in-red-wine",
