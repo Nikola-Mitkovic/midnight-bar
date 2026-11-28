@@ -238,7 +238,7 @@ const bites = [
     "storage": "Serve warm on a rack-lined tray to preserve the bases.",
     "note": "The parlour has a soft spot for a crisp corner.",
     "source": "https://www.bbcgoodfood.com/recipes/wild-mushroom-tartlets",
-    "image": "images/mushroom-tartlets.svg"
+    "image": "images/mushroom-tartlets.png"
   },
   {
     "id": "parmesan-arancini",
@@ -269,7 +269,7 @@ const bites = [
     "storage": "Use chilled rice within one day and reheat only once. Serve immediately.",
     "note": "A golden sphere is always welcome at the oche.",
     "source": "https://www.nestleprofessional.com.au/recipe/pea-and-parmesan-arancini",
-    "image": "images/parmesan-arancini.svg"
+    "image": "images/parmesan-arancini.png"
   },
   {
     "id": "ham-cheese-croquettes",
@@ -302,7 +302,7 @@ const bites = [
     "storage": "Serve warm after a brief rest. Keep the uncooked filling chilled.",
     "note": "Let the first one cool while you chalk the score.",
     "source": "https://www.bbcgoodfood.com/recipes/ham-croquetas",
-    "image": "images/ham-cheese-croquettes.svg"
+    "image": "images/ham-cheese-croquettes.png"
   },
   {
     "id": "rosemary-sea-salt-nuts",
@@ -331,7 +331,7 @@ const bites = [
     "storage": "Cool before sealing airtight. Label the nuts when sharing.",
     "note": "Set a second bowl at the far end of the table.",
     "source": "https://www.foodnetwork.com/recipes/marc-murphy/spiced-rosemary-nuts-3364839",
-    "image": "images/rosemary-sea-salt-nuts.svg"
+    "image": "images/rosemary-sea-salt-nuts.png"
   },
   {
     "id": "parmesan-twists",
@@ -360,7 +360,7 @@ const bites = [
     "storage": "Cool uncovered on a rack and serve the same day.",
     "note": "Turn twice and leave the rest to the oven.",
     "source": "https://www.foodnetwork.com/recipes/parmesan-cheese-twists-recipe-2271088",
-    "image": "images/parmesan-twists.svg"
+    "image": "images/parmesan-twists.png"
   },
   {
     "id": "marinated-olives",
@@ -390,7 +390,7 @@ const bites = [
     "storage": "Refrigerate covered after marinating and use within three days. Set out a pit bowl for unpitted olives.",
     "note": "Leave a little orange peel above the tide.",
     "source": "https://www.foodnetwork.com/recipes/marinated-olives-recipe-1970272",
-    "image": "images/marinated-olives.svg"
+    "image": "images/marinated-olives.png"
   },
   {
     "id": "soft-pretzel-bites",
@@ -423,7 +423,7 @@ const bites = [
     "storage": "Best warm with grainy mustard.",
     "note": "Mustard belongs on the side of the board.",
     "source": "https://www.kingarthurbaking.com/recipes/soft-chewy-pretzel-bites-recipe",
-    "image": "images/soft-pretzel-bites.svg"
+    "image": "images/soft-pretzel-bites.png"
   },
   {
     "id": "paprika-parmesan-popcorn",
