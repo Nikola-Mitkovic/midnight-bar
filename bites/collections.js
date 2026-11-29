@@ -70,7 +70,7 @@ bites.push(...[
     "storage": "Serve hot with bread for the juices.",
     "note": "Bread is the unofficial final ingredient.",
     "source": "https://www.epicurious.com/recipes/food/views/chorizo-in-red-wine-385643",
-    "image": "images/double-engraving.svg"
+    "image": "images/chorizo-in-red-wine.png"
   },
   {
     "id": "spanish-tortilla-bites",
@@ -101,7 +101,7 @@ bites.push(...[
     "storage": "Chill within two hours if serving cold.",
     "note": "The corner piece comes with extra golden edge.",
     "source": "https://www.foodnetwork.com/recipes/spanish-tortilla-12342952",
-    "image": "images/double-engraving.svg"
+    "image": "images/spanish-tortilla-bites.png"
   },
   {
     "id": "manchego-quince-canapes",
@@ -130,7 +130,7 @@ bites.push(...[
     "storage": "Assemble shortly before serving to keep crackers crisp.",
     "note": "A little quince goes a long way down the bar.",
     "source": "https://www.bbcgoodfood.com/recipes/manchego-cheese-triangles-quince-preserve",
-    "image": "images/double-engraving.svg"
+    "image": "images/manchego-quince-canapes.png"
   },
   {
     "id": "garlic-paprika-almonds",
@@ -161,7 +161,7 @@ bites.push(...[
     "storage": "Store cooled nuts airtight and identify the almonds when sharing.",
     "note": "A sound accompaniment to a quiet game.",
     "source": "https://nikkivegan.com/garlic-paprika-almonds/",
-    "image": "images/double-engraving.svg"
+    "image": "images/garlic-paprika-almonds.png"
   },
   {
     "id": "classic-tomato-bruschetta",
@@ -193,7 +193,7 @@ bites.push(...[
     "storage": "Dress the bread at the last moment.",
     "note": "Only the ripest tomatoes get a seat.",
     "source": "https://www.cuisinart.com/recipes/appetizers/classic-tomato-bruschetta-recipe.html",
-    "image": "images/double-engraving.svg"
+    "image": "images/classic-tomato-bruschetta.png"
   },
   {
     "id": "prosciutto-melon-skewers",
@@ -222,7 +222,7 @@ bites.push(...[
     "storage": "Keep covered and chilled until serving.",
     "note": "Give the mint leaf the top berth.",
     "source": "https://www.farmanddairy.com/recipes/prosciutto-and-melon-skewers",
-    "image": "images/double-engraving.svg"
+    "image": "images/prosciutto-melon-skewers.png"
   },
   {
     "id": "mozzarella-in-carrozza-bites",
@@ -254,7 +254,7 @@ bites.push(...[
     "storage": "Rest a minute before serving.",
     "note": "Pull a corner slowly for the full effect.",
     "source": "https://www.nigella.com/recipes/mozzarella-in-carrozza",
-    "image": "images/double-engraving.svg"
+    "image": "images/mozzarella-in-carrozza-bites.png"
   },
   {
     "id": "olive-ascolane",
