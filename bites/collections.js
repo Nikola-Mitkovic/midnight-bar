@@ -288,7 +288,7 @@ bites.push(...[
     "storage": "Serve warm while the crumbs are crisp.",
     "note": "A whole antipasto in one olive.",
     "source": "https://www.lucaciano.com/recipes/olive-ascolane-fried-stuffed-olives/",
-    "image": "images/double-engraving.svg"
+    "image": "images/olive-ascolane.png"
   },
   {
     "id": "ricotta-spinach-puff-pastry-bites",
@@ -319,7 +319,7 @@ bites.push(...[
     "storage": "Serve warm or chill promptly for later.",
     "note": "Leave the crimp of a fork as your signature.",
     "source": "https://www.recipetineats.com/spinach-ricotta-puffs/",
-    "image": "images/double-engraving.svg"
+    "image": "images/ricotta-spinach-puff-pastry-bites.png"
   },
   {
     "id": "mini-quiche-lorraine",
@@ -350,7 +350,7 @@ bites.push(...[
     "storage": "Rest in the tin 5 minutes before lifting out.",
     "note": "Give the custard a moment to collect itself.",
     "source": "https://www.enviedebienmanger.fr/fiche-recette/recette-mini-quiches-lorraine",
-    "image": "images/double-engraving.svg"
+    "image": "images/mini-quiche-lorraine.png"
   },
   {
     "id": "savoury-cheese-palmiers",
@@ -380,7 +380,7 @@ bites.push(...[
     "storage": "Cool on a rack and serve the same day.",
     "note": "Two scrolls make a rather fine moustache.",
     "source": "https://www.foodnetwork.com/recipes/sandra-lee/savory-cheese-palmiers-recipe-1960868",
-    "image": "images/double-engraving.svg"
+    "image": "images/savoury-cheese-palmiers.png"
   },
   {
     "id": "baked-camembert-bites",
@@ -410,7 +410,7 @@ bites.push(...[
     "storage": "Serve warm while the centres are soft.",
     "note": "A spoonful of chutney wears the crown.",
     "source": "https://www.tastemade.com/recipes/baked-camembert-chutney-bites",
-    "image": "images/double-engraving.svg"
+    "image": "images/baked-camembert-bites.png"
   },
   {
     "id": "cucumber-herbed-cream-cheese-canapes",
@@ -441,7 +441,7 @@ bites.push(...[
     "storage": "Cover and refrigerate until ready to pass.",
     "note": "These go first when the room grows warm.",
     "source": "https://www.food.com/recipe/herbed-cucumber-canapes-76640",
-    "image": "images/double-engraving.svg"
+    "image": "images/cucumber-herbed-cream-cheese-canapes.png"
   },
   {
     "id": "french-onion-crostini",
@@ -473,7 +473,7 @@ bites.push(...[
     "storage": "Serve straight from the grill.",
     "note": "Everything good about onion soup, minus the spoon.",
     "source": "https://dutchfarms.com/recipes/french-onion-crostini/",
-    "image": "images/double-engraving.svg"
+    "image": "images/french-onion-crostini.png"
   },
   {
     "id": "mini-cheese-burek-spirals",
