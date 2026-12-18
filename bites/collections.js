@@ -1311,7 +1311,7 @@ bites.push(...[
     "storage": "Keep meats and cheeses chilled until assembling. Refrigerate perishables within two hours and replenish crackers as needed.",
     "note": "The chairman passes the board clockwise.",
     "source": "https://ainttooproudtomeg.com/what-to-put-on-a-charcuterie-board/",
-    "image": "images/bull-engraving.svg"
+    "image": "images/the-chairmans-board.png"
   }
 ]);
 
