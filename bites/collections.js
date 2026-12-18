@@ -658,7 +658,7 @@ bites.push(...[
     "storage": "Assemble just before serving.",
     "note": "Horseradish keeps the conversation lively.",
     "source": "https://www.williams-sonoma.com/recipe/crostini-with-steak-and-horseradish-cream.html",
-    "image": "images/triple-engraving.svg"
+    "image": "images/steak-horseradish-crostini.png"
   },
   {
     "id": "duck-confit-toasts",
@@ -688,7 +688,7 @@ bites.push(...[
     "storage": "Keep cooked duck chilled until reheating.",
     "note": "Save a shard of crackling for each toast.",
     "source": "https://www.foodnetwork.com/recipes/duck-confit-on-country-toast-with-fig-chutney-recipe-1951529",
-    "image": "images/triple-engraving.svg"
+    "image": "images/duck-confit-toasts.png"
   },
   {
     "id": "bacon-wrapped-halloumi",
@@ -718,7 +718,7 @@ bites.push(...[
     "storage": "Serve warm with picks.",
     "note": "A touch of honey tips the balance.",
     "source": "https://www.dietdoctor.com/recipes/bacon-wrapped-halloumi-cheese",
-    "image": "images/triple-engraving.svg"
+    "image": "images/bacon-wrapped-halloumi.png"
   },
   {
     "id": "pear-blue-cheese-prosciutto-bites",
@@ -748,7 +748,7 @@ bites.push(...[
     "storage": "Chill until serving, preferably within the hour.",
     "note": "Leave the pear skin on for evening colour.",
     "source": "https://www.kingstoncoop.org/prosciutto-wrapped-pear-blue-cheese-bites",
-    "image": "images/triple-engraving.svg"
+    "image": "images/pear-blue-cheese-prosciutto-bites.png"
   },
   {
     "id": "coronation-chicken-tartlets",
@@ -782,7 +782,7 @@ bites.push(...[
     "storage": "Use thoroughly cooked, refrigerated chicken. Keep filling cold until service.",
     "note": "A small coronation deserves its own golden shell.",
     "source": "https://www.bbcgoodfood.com/recipes/ultimate-makeover-coronation-chicken",
-    "image": "images/triple-engraving.svg"
+    "image": "images/coronation-chicken-tartlets.png"
   },
   {
     "id": "mini-crab-cakes",
@@ -815,7 +815,7 @@ bites.push(...[
     "storage": "Serve immediately. Keep uncooked cakes refrigerated.",
     "note": "A little restraint with the crumbs rewards the cook.",
     "source": "https://www.bonappetit.com/recipe/mini-crab-cakes",
-    "image": "images/triple-engraving.svg"
+    "image": "images/mini-crab-cakes.png"
   },
   {
     "id": "smoked-trout-dill-rye-toasts",
@@ -846,7 +846,7 @@ bites.push(...[
     "storage": "Keep fish refrigerated and assemble shortly before serving.",
     "note": "Dark rye sets the silver trout off nicely.",
     "source": "https://hr.umich.edu/benefits-wellness/health/mhealthy/physical-well-being/nutrition/mhealthy-recipes/smoked-trout-canapes",
-    "image": "images/triple-engraving.svg"
+    "image": "images/smoked-trout-dill-rye-toasts.png"
   },
   {
     "id": "sesame-prawn-toast",
@@ -879,7 +879,7 @@ bites.push(...[
     "storage": "Separate utensils that touch raw prawns from the serving plate.",
     "note": "Listen for the toast before you taste it.",
     "source": "https://www.tesco.com/recipes/en-GB/recipe/sesame-prawn-toast",
-    "image": "images/triple-engraving.svg"
+    "image": "images/sesame-prawn-toast.png"
   },
   {
     "id": "salmon-tartare-cucumber-cups",
@@ -911,7 +911,7 @@ bites.push(...[
     "storage": "Keep salmon and cups refrigerated until assembly.",
     "note": "A chilled little cup between throws.",
     "source": "https://www.bluecirclefoods.com/blogs/recipes/smoked-salmon-cucumber-cups",
-    "image": "images/triple-engraving.svg"
+    "image": "images/salmon-tartare-cucumber-cups.png"
   },
   {
     "id": "tuna-caper-crostini",
@@ -943,7 +943,7 @@ bites.push(...[
     "storage": "Store the topping chilled and toast separately.",
     "note": "Use the good oil here.",
     "source": "https://www.foodnetwork.com/recipes/dave-lieberman/tuna-caper-crostini-recipe-1945163",
-    "image": "images/triple-engraving.svg"
+    "image": "images/tuna-caper-crostini.png"
   },
   {
     "id": "caramelised-onion-goat-cheese-tartlets",
