@@ -504,7 +504,7 @@ bites.push(...[
     "storage": "Serve warm with plain yoghurt.",
     "note": "Every turn holds a little more cheese.",
     "source": "https://www.balkanbasics.com/blog/CheeseBurekSpirals",
-    "image": "images/double-engraving.svg"
+    "image": "images/mini-cheese-burek-spirals.png"
   },
   {
     "id": "ajvar-kajmak-crostini",
@@ -534,7 +534,7 @@ bites.push(...[
     "storage": "Keep toppings cold and toast separate until serving.",
     "note": "Leave a little red showing at the edges.",
     "source": "https://www.recipesfromeurope.com/ajvar-recipe/",
-    "image": "images/double-engraving.svg"
+    "image": "images/ajvar-kajmak-crostini.png"
   },
   {
     "id": "feta-stuffed-cherry-peppers",
@@ -565,7 +565,7 @@ bites.push(...[
     "storage": "Keep refrigerated and serve chilled.",
     "note": "Tiny scarlet cups require no washing up.",
     "source": "https://www.food.com/recipe/cherry-peppers-stuffed-with-feta-12671",
-    "image": "images/double-engraving.svg"
+    "image": "images/feta-stuffed-cherry-peppers.png"
   },
   {
     "id": "sesame-cheese-sticks",
@@ -595,7 +595,7 @@ bites.push(...[
     "storage": "Cool fully before putting into an airtight tin.",
     "note": "Stand them upright for an edible set of darts.",
     "source": "https://www.bbcgoodfood.com/recipes/multi-seed-cheese-straws",
-    "image": "images/double-engraving.svg"
+    "image": "images/sesame-cheese-sticks.png"
   },
   {
     "id": "crispy-breaded-kackavalj-bites",
@@ -626,7 +626,7 @@ bites.push(...[
     "storage": "Best passed warm in small batches.",
     "note": "A tidy jacket matters even at supper.",
     "source": "https://kulinaria.bg/recipes/kashkaval-pane",
-    "image": "images/double-engraving.svg"
+    "image": "images/crispy-breaded-kackavalj-bites.png"
   },
   {
     "id": "steak-horseradish-crostini",
