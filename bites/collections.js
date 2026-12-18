@@ -975,7 +975,7 @@ bites.push(...[
     "storage": "Serve just warm so the goat cheese stays creamy.",
     "note": "Slow onions reward a patient hand.",
     "source": "https://www.foodnetwork.com/recipes/trisha-yearwood/caramelized-vidalia-onion-and-goat-cheese-tartlets-4720242",
-    "image": "images/triple-engraving.svg"
+    "image": "images/caramelised-onion-goat-cheese-tartlets.png"
   },
   {
     "id": "crispy-polenta-with-mushroom-ragout",
@@ -1008,7 +1008,7 @@ bites.push(...[
     "storage": "Serve as soon as topped.",
     "note": "The little golden plinth is part of the pleasure.",
     "source": "https://www.epicurious.com/recipes/food/views/polenta-with-mushroom-ragout-366509",
-    "image": "images/triple-engraving.svg"
+    "image": "images/crispy-polenta-with-mushroom-ragout.png"
   },
   {
     "id": "truffle-parmesan-potato-bites",
@@ -1040,7 +1040,7 @@ bites.push(...[
     "storage": "Serve warm with the golden side showing.",
     "note": "Truffle should enter quietly.",
     "source": "https://www.mieleexperience.com.au/?recipepdf=2023",
-    "image": "images/triple-engraving.svg"
+    "image": "images/truffle-parmesan-potato-bites.png"
   },
   {
     "id": "mini-welsh-rarebit-toasts",
@@ -1073,7 +1073,7 @@ bites.push(...[
     "storage": "Eat while the cheese still bubbles.",
     "note": "A respectable destination for the last splash of ale.",
     "source": "https://www.wales.com/visit/food-and-drink/welsh-recipes/welsh-rarebit",
-    "image": "images/triple-engraving.svg"
+    "image": "images/mini-welsh-rarebit-toasts.png"
   },
   {
     "id": "parmesan-crisps-with-whipped-ricotta",
@@ -1104,7 +1104,7 @@ bites.push(...[
     "storage": "Fill at the last moment. Store crisps dry and ricotta chilled.",
     "note": "Thin enough to see the tablecloth through.",
     "source": "https://www.sbs.com.au/food/recipe/parmigiano-reggiano-sandwich-with-whipped-ricotta-and-prosciutto/5gq8go624",
-    "image": "images/triple-engraving.svg"
+    "image": "images/parmesan-crisps-with-whipped-ricotta.png"
   },
   {
     "id": "toasted-ravioli",
@@ -1137,7 +1137,7 @@ bites.push(...[
     "storage": "Serve immediately with sauce alongside.",
     "note": "A sauce bowl at either end keeps the peace.",
     "source": "https://www.foodnetwork.com/recipes/jeff-mauro/toasted-ravioli-1-5388908",
-    "image": "images/triple-engraving.svg"
+    "image": "images/toasted-ravioli.png"
   },
   {
     "id": "jalapeno-cream-cheese-poppers",
@@ -1168,7 +1168,7 @@ bites.push(...[
     "storage": "Rest a few minutes before serving as the filling stays hot.",
     "note": "A bold opening throw.",
     "source": "https://www.budgetbytes.com/jalapeno-poppers/",
-    "image": "images/triple-engraving.svg"
+    "image": "images/jalapeno-cream-cheese-poppers.png"
   },
   {
     "id": "tempura-vegetables",
@@ -1202,7 +1202,7 @@ bites.push(...[
     "storage": "Serve each batch promptly while the next cooks.",
     "note": "The cook gets the first crisp sliver.",
     "source": "https://www.kikkoman.com/en/cookbook/recipe/00000946.html",
-    "image": "images/triple-engraving.svg"
+    "image": "images/tempura-vegetables.png"
   },
   {
     "id": "mini-chicken-satay-skewers",
@@ -1235,7 +1235,7 @@ bites.push(...[
     "storage": "Serve hot and flag the peanuts for guests.",
     "note": "Reserve a clean spoon for the sauce.",
     "source": "https://www.bbcgoodfood.com/recipes/balinese-chicken-satay",
-    "image": "images/triple-engraving.svg"
+    "image": "images/mini-chicken-satay-skewers.png"
   },
   {
     "id": "gorgonzola-walnut-stuffed-dates",
@@ -1266,7 +1266,7 @@ bites.push(...[
     "storage": "Cover and refrigerate until shortly before serving.",
     "note": "An excellent reason to linger after the last round.",
     "source": "https://walnuts.org/recipe/cheese-stuffed-date-trio-with-walnuts/",
-    "image": "images/triple-engraving.svg"
+    "image": "images/gorgonzola-walnut-stuffed-dates.png"
   },
   {
     "id": "the-chairmans-board",
