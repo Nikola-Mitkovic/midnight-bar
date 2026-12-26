@@ -16,8 +16,25 @@ let checkerState={},turn='light',turnCount=0;
 function resetCheckers(){checkerState=Object.fromEntries(Object.entries(initialCheckers).map(([n,v])=>[n,[...v]]));turn='light';turnCount=0;}
 // A circulating exhibition game: opposing stacks block entry; no hits or bearing off.
 // Dessert selection retains its own ivory marker and original dice arithmetic.
-function moveCheckers(values){
- const moved=[];
+const board = $('.board');
+const activeMoves = new Set();
+motion.addEventListener('change', () => {
+  if (motion.matches) for (const animation of activeMoves) animation.finish();
+});
+async function playMove(element, frames, duration) {
+  if (motion.matches || !element.animate) return;
+  const animation = element.animate(frames, duration);
+  activeMoves.add(animation);
+  try {
+    await animation.finished;
+  } finally {
+    activeMoves.delete(animation);
+  }
+}
+
+const pointButton = n => board.querySelector(`[data-point="${n-1}"]`);
+async function moveCheckers(values){
+
  for(const distance of values){
   const options=Object.keys(checkerState).map(Number).filter(n=>{
    const to=((n-1+(turn==='light'?-distance:distance)+24)%24)+1;
@@ -25,14 +42,35 @@ function moveCheckers(values){
   });
   if(!options.length)continue;
   const from=options[Math.floor(Math.random()*options.length)],to=((from-1+(turn==='light'?-distance:distance)+24)%24)+1;
+  const start = pointButton(from).lastElementChild.getBoundingClientRect();
   if(--checkerState[from][0]===0)delete checkerState[from];
   if(!checkerState[to])checkerState[to]=[0,turn];checkerState[to][0]++;
-  moved.push(to);
+  renderBoard();
+  const destination = pointButton(to);
+  const piece = destination.lastElementChild;
+  const end = piece.getBoundingClientRect();
+  const dx = start.left - end.left;
+  const dy = start.top - end.top;
+  destination.style.zIndex = 6;
+  const frames = [];
+  for (let i = 0; i <= 32; i++) {
+    const t = i / 32;
+    const progress = t*t*(3-2*t);
+    const lift = Math.sin(Math.PI*progress);
+    const x = dx*(1-progress);
+    const y = dy*(1-progress) - end.width*.45*lift;
+    frames.push({
+      transform:`translate(${x}px,${y}px) scale(${1+.12*lift})`,
+      filter:`drop-shadow(0 ${8*lift}px ${5*lift}px rgba(36,18,6,${.4*lift}))`
+    });
+  }
+  await playMove(piece, frames, 330 + Math.min(260,Math.hypot(dx,dy)*.5));
+  destination.style.zIndex = '';
  }
- turnCount++;turn=turn==='light'?'dark':'light';return moved;
+ turnCount++;turn=turn==='light'?'dark':'light';
 }
-function renderBoard(moved=[]){
- const makePoint=n=>{const r=table[n-1],stack=checkerState[n];return `<button class="point ${point===n-1?'selected':''} ${moved.includes(n)?'just-moved':''}" data-point="${n-1}" aria-label="Point ${n}: ${escapeText(r.name)}${stack?`, ${stack[0]} ${stack[1]==='dark'?'ebony':'ivory'} checkers`:''}" aria-pressed="${point===n-1}" ${rolling?'disabled':''}><span class="point-number">${n}</span>${stack?Array.from({length:Math.min(5,stack[0])},(_,i)=>`<i class="checker ${stack[1]==='dark'?'dark':''}" style="--stack:${i}" aria-hidden="true">${i===4&&stack[0]>5?`<span class="stack-count">${stack[0]}</span>`:''}</i>`).join(''):''}</button>`;};
+function renderBoard(){
+ const makePoint=n=>{const r=table[n-1],stack=checkerState[n];return `<button class="point ${point===n-1?'selected':''}" data-point="${n-1}" aria-label="Point ${n}: ${escapeText(r.name)}${stack?`, ${stack[0]} ${stack[1]==='dark'?'ebony':'ivory'} checkers`:''}" aria-pressed="${point===n-1}" ${rolling?'disabled':''}><span class="marker" aria-hidden="true"></span><span class="point-number">${n}</span>${stack?Array.from({length:Math.min(5,stack[0])},(_,i)=>`<i class="checker ${stack[1]==='dark'?'dark':''}" style="--stack:${i}" aria-hidden="true">${i===4&&stack[0]>5?`<span class="stack-count">${stack[0]}</span>`:''}</i>`).join(''):''}</button>`;};
  $('#points-top').innerHTML=Array.from({length:12},(_,i)=>makePoint(i+13)).join('');
  $('#points-bottom').innerHTML=Array.from({length:12},(_,i)=>makePoint(12-i)).join('');
  $('#turn-status').textContent=`Turn ${turnCount+1} · ${turn==='light'?'Ivory':'Ebony'} to play`;
@@ -42,21 +80,88 @@ function showPick(){const r=table[point];$('#board-pick').innerHTML=`<p class="e
 }
 function newTable(){
  if(rolling)return;
+ board.querySelectorAll('.throw-die').forEach(node => node.remove());
  // Fisher–Yates gives all 31 recipes a chance at any of the 24 points.
  table=[...snackOrder];for(let i=table.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[table[i],table[j]]=[table[j],table[i]];}table=table.slice(0,24);point=0;resetCheckers();renderBoard();showPick();
 }
 $('.board').addEventListener('click',e=>{const button=e.target.closest('[data-point]');if(!button||rolling)return;point=Number(button.dataset.point);renderBoard();showPick();$('.board [data-point="'+point+'"]').focus({preventScroll:true});$('#roll-status').textContent=`Point ${point+1} · ${table[point].name}. Choose the highlighted suggestion to find it in the menu.`;});
 $('#new-table').addEventListener('click',()=>{newTable();$('#roll-status').textContent='A fresh table: 24 recipes drawn from the full collection.';});
-$('#roll').addEventListener('click',async()=>{
- if(rolling)return;rolling=true;$('#roll').disabled=true;$('#new-table').disabled=true;renderBoard();
- const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),moves=a===b?a*4:a+b;
- $('#dice').setAttribute('aria-label',`Dice: ${a} and ${b}`);$('#dice').innerHTML=die(a,'ivory')+die(b,'ebony');$('#dice').classList.add('rolling');
- $('#roll-status').textContent=`${a} and ${b}${a===b?' — doubles':''}. Moving ${moves} points…`;
- if(!motion.matches)await new Promise(resolve=>setTimeout(resolve,650));
- for(let i=0;i<moves;i++){point=(point+1)%24;renderBoard();if(!motion.matches)await new Promise(resolve=>setTimeout(resolve,75));}
- const played=turn==='light'?'Ivory':'Ebony';const moved=moveCheckers(a===b?[a,a,a,a]:[a,b]);renderBoard(moved);
- if(!motion.matches)await new Promise(resolve=>setTimeout(resolve,650));
- rolling=false;$('#roll').disabled=false;$('#new-table').disabled=false;$('#dice').classList.remove('rolling');renderBoard(moved);showPick();$('#roll-status').textContent=`${played} played. ${a} + ${b}${a===b?' · doubles, four moves':''} → Point ${point+1}: ${table[point].name}.`;
+async function advanceMarker(moves) {
+  const marker = board.querySelector('.selected .marker');
+  const origin = marker.getBoundingClientRect();
+  const frames = [{transform:'translate(0,0)'}];
+  marker.parentElement.style.zIndex = 5;
+  for (let i = 0; i < moves; i++) {
+    point = (point + 1) % 24;
+    const rect = pointButton(point+1).getBoundingClientRect();
+    const x = rect.left + rect.width/2 - origin.left - origin.width/2;
+    const y = point < 12 ? rect.bottom - rect.height*.76 - origin.height : rect.top + rect.height*.76;
+    frames.push({transform:`translate(${x}px,${y-origin.top}px)`});
+  }
+  await playMove(marker, frames, 220 + moves*84);
+  renderBoard();
+}
+
+async function toss(value, tone) {
+  const ivory = tone === 'ivory';
+  const holder = document.createElement('div');
+  holder.className = 'throw-die ' + tone;
+  holder.setAttribute('aria-hidden','true');
+  const [right,top] = [1,2,3].filter(n => n !== value && n !== 7-value);
+  const faces = [value,7-value,right,7-right,top,7-top];
+  holder.innerHTML = '<span class="die-shadow"></span><div class="cube">' + faces.map(n => die(n,tone)).join('') + '</div>';
+  board.append(holder);
+  const cube = holder.lastElementChild;
+  const direction = ivory ? -1 : 1;
+  const twist = direction * (7 + value);
+  cube.style.transform = `rotateZ(${twist}deg)`;
+  if (motion.matches) return;
+  // Successive impacts shorten each flight while the cube loses angular speed.
+  const impacts = [0,.46,.72,.89,1];
+  const heights = [1.9,.78,.29,.08];
+  const width = board.clientWidth;
+  const size = holder.offsetWidth;
+  const travel = [], tumble = [], shadows = [];
+  let hop = 0;
+  for (let i = 0; i <= 100; i++) {
+    const t = i / 100;
+    if (t > impacts[hop+1]) hop++;
+    const u = (t - impacts[hop]) / (impacts[hop+1] - impacts[hop]);
+    const height = heights[hop] * 4 * u * (1-u);
+    const remaining = (1-t) ** 2;
+    const x = width * (ivory ? .19 : -.17) * remaining;
+    const y = size * (ivory ? 2.8 : -2.3) * remaining;
+    travel.push({transform:`translate(${x}px,${y}px)`, opacity:Math.min(1,t*12)});
+    tumble.push({transform:`translateY(${-height*size*.55}px) scale(${1+height*.13}) rotateZ(${twist+direction*155*remaining}deg) rotateX(${direction*650*remaining}deg) rotateY(${(ivory?470:575)*remaining}deg)`});
+    shadows.push({transform:`scale(${1+height*.32})`, opacity:.54/(1+height*2)});
+  }
+  const duration = ivory ? 1240 : 1430;
+  await Promise.all([playMove(holder,travel,duration), playMove(cube,tumble,duration), playMove(holder.firstElementChild,shadows,duration)]);
+}
+
+$('#roll').addEventListener('click', async () => {
+  if (rolling) return;
+  rolling = true;
+  $('#roll').disabled = $('#new-table').disabled = true;
+  renderBoard();
+  const a = 1 + Math.floor(Math.random()*6);
+  const b = 1 + Math.floor(Math.random()*6);
+  const values = a === b ? [a,a,a,a] : [a,b];
+  const moves = values.reduce((sum,n) => sum+n,0);
+  const played = turn === 'light' ? 'Ivory' : 'Ebony';
+  $('#roll-status').textContent = 'Rolling…';
+  board.querySelectorAll('.throw-die').forEach(node => node.remove());
+  await Promise.all([toss(a,'ivory'),toss(b,'ebony')]);
+  $('#dice').setAttribute('aria-label',`Dice: ${a} and ${b}`);
+  $('#dice').innerHTML = die(a,'ivory') + die(b,'ebony');
+  $('#roll-status').textContent = `${a} and ${b}${a===b?' — doubles':''}. Moving ${moves} points…`;
+  await advanceMarker(moves);
+  await moveCheckers(values);
+  rolling = false;
+  $('#roll').disabled = $('#new-table').disabled = false;
+  renderBoard();
+  showPick();
+  $('#roll-status').textContent = `${played} played. ${a} + ${b}${a===b?' · doubles, four moves':''} → Point ${point+1}: ${table[point].name}.`;
 });
 $('#dice').innerHTML=die(3,'ivory')+die(5,'ebony');
 newTable();renderMenu();
