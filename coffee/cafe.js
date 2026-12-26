@@ -24,12 +24,18 @@ function paintWheel(){
  wheel.innerHTML='<img class="wheel-painting" src="../optimized/coffee/images/roulette-watercolor.webp?v=1" width="1100" height="1100" fetchpriority="high" decoding="async" alt="" draggable="false"><svg class="wheel-pockets" viewBox="0 0 600 600" aria-hidden="true">'+sectors+'<circle cx="300" cy="300" r="235" fill="none" stroke="#d2b37d" stroke-width="2.5"/><circle cx="300" cy="300" r="155" fill="none" stroke="#d2b37d" stroke-width="2.5"/></svg>';
 }
 paintWheel();
-let currentAngle=0,busy=false;
+// Keep the carved frame fixed while the brass spindle and pockets turn together.
+const rotor = document.createElement('div');
+rotor.className = 'wheel-rotor';
+rotor.append(wheel.querySelector('.wheel-painting').cloneNode(), wheel.querySelector('.wheel-pockets'));
+wheel.append(rotor);
+let currentAngle = segment / 2;
+let busy = false;
 const winner=document.querySelector('#winner-card');
 const motion=document.querySelector('#animate-spin');
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 motion.checked=!motionPreference.matches;
-function motionNote(){document.querySelector('#motion-note').textContent=motion.checked?'The ball circles the fixed wheel before landing.':'Motion is off. Enable “Animate the spin” to watch the ball circle.';}
+function motionNote(){document.querySelector('#motion-note').textContent=motion.checked?'The wheel and ball spin in opposite directions.':'Motion is off. Enable “Animate the spin” to watch the wheel and ball.';}
 motionNote();motion.addEventListener('change',motionNote);
 motionPreference.addEventListener('change',e=>{motion.checked=!e.matches;motionNote();});
 function showDrink(c){
@@ -37,19 +43,40 @@ function showDrink(c){
  winner.innerHTML='<button class="coffee-card pocket-'+c.color+'" data-winner="'+c.id+'" aria-label="Find '+esc(c.name)+' in the coffee menu"><span class="number">'+String(c.number).padStart(2,'0')+' ◆ YOUR LUCKY CUP</span>'+art(c,true)+'<h3>'+esc(c.name)+'</h3><p>'+esc(window.CAFE_DETAILS[c.id].expect)+'</p><span class="winner-link">Find this card in the menu ↗</span></button>';
  winner.hidden=false;
 }
-// Explicit frames avoid transform-transition coalescing and matrix interpolation differences.
-function animateBall(from,to,duration,done){
- let start;
- function frame(now){
-  if(start===undefined)start=now;
-  const progress=duration?Math.min((now-start)/duration,1):1;
-  const eased=1-Math.pow(1-progress,3);
-  const angle=(from+(to-from)*eased)*Math.PI/180;
-  // Translate without rotating the sphere: its highlight and cast shadow stay fixed.
-  ball.style.transform='translate(-50%, -50%) translateX(calc(var(--ball-track) * '+Math.sin(angle)+')) translateY(calc(var(--ball-track) * '+(-Math.cos(angle))+'))';
-  if(progress<1)requestAnimationFrame(frame);else done();
- }
- requestAnimationFrame(frame);
+// Radius is a fraction of the wheel diameter. Keep the ivory highlight facing the light.
+const pocketRadius = 182 / 600;
+function positionBall(degrees, radius, hop = 0) {
+  const angle = degrees * Math.PI / 180;
+  const x = Math.sin(angle) * radius;
+  const y = -Math.cos(angle) * radius;
+  ball.style.transform = `translate(-50%, -50%) translate(calc(var(--wheel-size) * ${x}), calc(var(--wheel-size) * ${y})) scale(${1 + hop * .09})`;
+}
+positionBall(currentAngle, pocketRadius);
+
+function spinWheel(landing, done) {
+  const startAngle = currentAngle;
+  const travel = 7 * 360 + (startAngle - landing + 360) % 360;
+  currentAngle = landing;
+  let start;
+
+  function frame(now) {
+    start ??= now;
+    const t = motion.checked ? Math.min((now - start) / 5200, 1) : 1;
+    // Measure the ball relative to the rotating pockets. Once captured it rides with them.
+    const wheelAngle = 3 * 360 * (1 - (1 - t) ** 2);
+    const roll = Math.min(t / .87, 1);
+    const angle = wheelAngle + startAngle - travel * (1 - (1 - roll) ** 2);
+    const climb = Math.min(t / .09, 1);
+    const drop = Math.max(0, Math.min((t - .62) / .21, 1));
+    const track = (1 - (1 - climb) ** 2) * (1 - drop ** 2);
+    const bounce = Math.max(0, Math.min((t - .83) / .16, 1));
+    const hop = Math.abs(Math.sin(2 * Math.PI * bounce)) * (1 - bounce) ** 2;
+    rotor.style.transform = `rotate(${wheelAngle}deg)`;
+    positionBall(angle + 3 * hop, pocketRadius + .114 * track + .048 * hop, hop);
+    if (t < 1) requestAnimationFrame(frame);
+    else done();
+  }
+  requestAnimationFrame(frame);
 }
 spin.addEventListener('click',()=>{
  if(busy)return;
@@ -59,12 +86,8 @@ spin.addEventListener('click',()=>{
  const c=pool[Math.floor(Math.random()*pool.length)];
  const slot=pocketOrder.indexOf(c.number);
  const landing=(slot+.5)*segment;
- const normalized=((currentAngle%360)+360)%360;
- const offset=(landing-normalized+360)%360;
- const from=currentAngle;
- currentAngle+=360*6+offset;
  result.textContent=motion.checked?'The ball is circling…':'Choosing your cup…';
- animateBall(from,currentAngle,motion.checked?4400:0,()=>{showDrink(c);busy=false;spin.disabled=false;motion.disabled=false;});
+ spinWheel(landing,()=>{showDrink(c);busy=false;spin.disabled=false;motion.disabled=false;});
 });
 document.querySelector('#clear').addEventListener('click',()=>{exclusions.querySelectorAll('input').forEach(el=>el.checked=false);});
 function art(c,eager=false){return c.artwork?'<img src="'+esc(ArtworkImage.url(c.artwork))+'" alt="Vintage illustration of '+esc(c.name)+'" ' + ArtworkImage.attributes(eager) + '>':'<div class="coffee-placeholder" role="img" aria-label="Illustration coming later"><span>✦</span><strong>☕</strong><small>ILLUSTRATION<br>COMING SOON</small><span>✦</span></div>';}

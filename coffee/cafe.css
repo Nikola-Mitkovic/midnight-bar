@@ -2,7 +2,7 @@
 /* Café–Bar portals: clear destination and generous tap target. */
 header .site-switch{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 17px;background:linear-gradient(145deg,#6b2a3d,#3c1c2a);border:2px double #d8b46b;border-radius:6px;color:#ffe5ab;font-weight:bold;box-shadow:0 4px 14px #0005;transition:transform .2s,background .2s}
 header .site-switch:hover{background:#853c4e;transform:translateY(-2px)}
-/* The roulette wheel never rotates; only the ivory ball circles the rim. */
+.wheel-rotor{position:absolute;inset:0;clip-path:circle(39.5%);pointer-events:none}
 .wheel-wrap{--ball-track:calc((min(78vw, 460px) / 2) - 31px)}
 .wheel{transition:none;position:relative;overflow:hidden}
 .pocket-number{position:absolute;left:50%;top:50%;height:39%;width:16px;margin-left:-8px;margin-top:-39%;display:flex;justify-content:center;align-items:flex-start;padding-top:3px;transform-origin:50% 128%;transform:rotate(var(--angle));font:bold clamp(8px,1.2vw,12px)/1 Georgia,serif;color:#f7dfac;text-shadow:0 1px 2px #000}
