@@ -17,7 +17,7 @@ let heroCurrentId = null;
 let heroPaused = false;
 let heroTimer = null;
 let heroDealing = false;
-let heroFinishTimer = null;
+let heroFlight = null;
 const heroMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let heroPendingCard = null;
 function renderHeroCard(c) {
@@ -29,40 +29,90 @@ function renderHeroCard(c) {
   featuredCard.innerHTML = `<div class="featured-content"><span class="corner" aria-hidden="true">${escapeHTML(rank)}<br>${escapeHTML(c.suit)}</span><p class="card-kicker">${escapeHTML(c.label)}</p><h2>${escapeHTML(c.name)}</h2><div id="hero-drink">${artwork(c, 'hero')}</div><p class="card-caption">${escapeHTML(c.spirit)} · ${escapeHTML(c.method)}</p><span class="corner bottom" aria-hidden="true">${escapeHTML(rank)}<br>${escapeHTML(c.suit)}</span></div>`;
   activateArtwork(featuredCard);
 }
-function finishHeroDeal(){
- clearTimeout(heroFinishTimer);
- if(heroPendingCard){renderHeroCard(heroPendingCard);heroPendingCard=null;}
- heroDealing=false;heroNext.disabled=false;
- featuredCard.classList.remove('is-returning','is-dealing');
- document.querySelector('.hero-art').classList.remove('is-dealing');
- featuredCard.removeAttribute('aria-busy');
+// Measure in the table's own coordinates so responsive scaling applies only once.
+function dealFrames(returning) {
+  const deck = document.querySelector('.dealing-deck');
+  const compact = !deck.offsetWidth;
+  const stack = compact ? document.querySelector('.ghost-card') : deck;
+  const dx = stack.offsetLeft - featuredCard.offsetLeft + (stack.offsetWidth - featuredCard.offsetWidth) / 2;
+  const dy = stack.offsetTop - featuredCard.offsetTop + (stack.offsetHeight - featuredCard.offsetHeight) / 2;
+  const scaleX = stack.offsetWidth / featuredCard.offsetWidth;
+  const scaleY = stack.offsetHeight / featuredCard.offsetHeight;
+  const angle = compact ? -10 : -13;
+  const frames = [];
+
+  // Sample one continuous sweep. The turn trails the pull, then leads the landing.
+  for (let i = 0; i <= 90; i++) {
+    const t = returning ? 1 - i / 90 : i / 90;
+    const sweep = t * t * (3 - 2 * t);
+    const arc = Math.sin(Math.PI * sweep);
+    const turn = Math.max(0, Math.min(1, (t - (returning ? .12 : .21)) / .65));
+    const flip = turn * turn * (3 - 2 * turn);
+    const flick = Math.sin(2 * Math.PI * sweep) * arc;
+    const x = dx * (1 - sweep) + (compact ? 18 : 38) * flick;
+    const draw = compact ? 64 * arc + 52 * flick : 72 * flick - 18 * arc;
+    const y = dy * (1 - sweep) + (returning ? 25 * arc : draw);
+    const roll = angle + (9 - angle) * sweep + (returning ? -10 : compact ? 14 : 24) * flick;
+    const pitch = (returning ? -9 : compact ? 10 : 17) * arc;
+    const yaw = 180 * (1 - flip) - (returning ? 0 : 9 * arc);
+    const lift = compact ? -.15 * arc : (returning ? .025 : .085) * arc;
+    const sx = scaleX + (1 - scaleX) * sweep + lift;
+    const sy = scaleY + (1 - scaleY) * sweep + lift;
+    frames.push({
+      transform: `translate(${x}px,${y}px) rotateZ(${roll}deg) rotateX(${pitch}deg) rotateY(${yaw}deg) scale(${sx},${sy})`,
+      // Cross the stack edge-on, when the narrow edge conceals the change of depth.
+      zIndex: yaw > 90 ? 1 : 3,
+      boxShadow: `0 ${8 + 17 * sweep + 20 * arc}px ${12 + 43 * sweep + 12 * arc}px rgb(0 0 0 / ${.4 * sweep})`
+    });
+  }
+  return frames;
 }
-function beginHeroDraw(){
- if(!heroPendingCard)return;
- renderHeroCard(heroPendingCard);heroPendingCard=null;
- featuredCard.classList.remove('is-returning');
- featuredCard.classList.add('is-dealing');
- clearTimeout(heroFinishTimer);
- heroFinishTimer=setTimeout(finishHeroDeal,2600);
+
+function finishHeroDeal() {
+  heroFlight?.cancel();
+  heroFlight = null;
+  if (heroPendingCard) renderHeroCard(heroPendingCard);
+  heroPendingCard = null;
+  heroDealing = false;
+  heroNext.disabled = false;
+  featuredCard.removeAttribute('aria-busy');
 }
-featuredCard.addEventListener('animationend',e=>{
- if(e.target!==featuredCard)return;
- if(featuredCard.classList.contains('is-returning'))beginHeroDraw();
- else if(featuredCard.classList.contains('is-dealing'))finishHeroDeal();
+
+function animateHeroCard(returning) {
+  heroFlight = featuredCard.animate(dealFrames(returning), {
+    duration: returning ? 920 : 1980,
+    fill: 'both'
+  });
+  heroFlight.onfinish = event => {
+    if (event.target !== heroFlight) return;
+    if (!returning) {
+      finishHeroDeal();
+      return;
+    }
+    renderHeroCard(heroPendingCard);
+    heroPendingCard = null;
+    heroFlight.cancel();
+    animateHeroCard(false);
+  };
+}
+
+heroMotion.addEventListener('change', () => {
+  if (heroMotion.matches && heroDealing) finishHeroDeal();
 });
-heroMotion.addEventListener('change',()=>{if(heroMotion.matches)finishHeroDeal();});
 function dealHeroCard() {
- if(heroDealing)return;
- const choices=cocktails.filter(c=>c.id!==heroCurrentId);
- const c=choices[Math.floor(Math.random()*choices.length)];
- if(!c)return;
- if(heroCurrentId===null||heroMotion.matches){renderHeroCard(c);return;}
- heroPendingCard=c;heroDealing=true;heroNext.disabled=true;
- featuredCard.setAttribute('aria-busy','true');
- featuredCard.classList.add('is-returning');
- document.querySelector('.hero-art').classList.add('is-dealing');
- // Keep the outgoing face intact until it is face down on the deck.
- heroFinishTimer=setTimeout(beginHeroDraw,850);
+  if (heroDealing) return;
+  const choices = cocktails.filter(c => c.id !== heroCurrentId);
+  const card = choices[Math.floor(Math.random() * choices.length)];
+  if (!card) return;
+  if (heroCurrentId === null || heroMotion.matches || !featuredCard.animate) {
+    renderHeroCard(card);
+    return;
+  }
+  heroPendingCard = card;
+  heroDealing = true;
+  heroNext.disabled = true;
+  featuredCard.setAttribute('aria-busy', 'true');
+  animateHeroCard(true);
 }
 
 function scheduleHero() {
