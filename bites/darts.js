@@ -57,19 +57,59 @@ function announce(number,mult,bull) {
  $('#score').textContent=label+' · '+recipe.name;
  suggest(recipe,label);
 }
+function throwFrames(x, y, tilt) {
+  const frames = [];
+  const impact = .54;
+  const arcHeight = Math.min(42, (242 - y) * .18);
+  // Perspective shortens the throw as the dart travels away from the player.
+  for (let i = 0; i <= 36; i++) {
+    const t = i / 36;
+    const distance = (1 - t) / (1 + .85 * t);
+    const dx = (96 - x) * distance;
+    const dy = (242 - y) * distance - 4 * t * (1 - t) * arcHeight;
+    const rotation = tilt + (72 - tilt) * distance;
+    frames.push({
+      offset: t * impact,
+      transform: `translate(${dx}px,${dy}px) rotate(${rotation}deg) scale(${1 + 1.55 * distance})`,
+      filter: `drop-shadow(2px ${3 + 38 * distance}px ${1.5 + 8 * distance}px #140d0d80)`
+    });
+  }
+  // The point stays embedded at the local origin while the shaft flexes and settles.
+  for (let i = 1; i <= 42; i++) {
+    const t = i / 42;
+    const wobble = Math.sin(6 * Math.PI * t) * Math.exp(-4 * t) * (1 - t);
+    frames.push({
+      offset: impact + t * (1 - impact),
+      transform: `translate(0px,0px) rotate(${tilt + 13 * wobble}deg) scale(${1 - .055 * wobble})`,
+      filter: 'drop-shadow(2px 3px 1.5px #140d0d80)'
+    });
+  }
+  return frames;
+}
+
 function landing(angle,radius,animate) {
  if(throwing)return;
  const [x,y]=xy(angle,radius);
  const index=Math.floor(((angle+9)%360)/18);
  const bull=radius<=7?50:radius<=16?25:0;
  const mult=radius>=159?2:radius>=96&&radius<=106?3:1;
+ const dart = $('#dart');
+ // Keep the flights inside the cabinet even on the outer double ring.
+ const tilt = x > 132 ? -36 : y < -132 ? 36 : 0;
+ dart.style.transform = `rotate(${tilt}deg)`;
  $('#landing').setAttribute('transform','translate('+x+' '+y+')');
  $('#landing').setAttribute('visibility','visible');
  function finish(){throwing=false;regionPicker.disabled=false;$('#throw').disabled=$('#shuffle').disabled=$('#sector').disabled=false;announce(sectors[index],mult,bull);}
  if(!animate||motion.matches){finish();return;}
  throwing=true;regionPicker.disabled=true;$('#throw').disabled=$('#shuffle').disabled=$('#sector').disabled=true;
- const flight=$('#dart').animate([{transform:'translate(-160px,105px) scale(1.8) rotate(-18deg)',opacity:0},{offset:.22,opacity:1},{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1}],{duration:740,easing:'cubic-bezier(.22,.65,.29,1)'});
- flight.finished.then(finish,finish);
+ const flight = dart.animate(throwFrames(x,y,tilt), 1200);
+ const settle = () => { if (motion.matches) flight.finish(); };
+ motion.addEventListener('change', settle);
+ function complete() {
+   motion.removeEventListener('change', settle);
+   finish();
+ }
+ flight.finished.then(complete, complete);
 }
 function shuffleBoard() {
  if(throwing)return;

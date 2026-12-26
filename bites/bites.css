@@ -18,7 +18,7 @@ body[data-room="bites"] {
 }
 #target {display:block;width:100%;height:auto;filter:drop-shadow(2px 6px 4px #17110eb0);touch-action:manipulation}
 #target [data-n],#target [data-bull]{cursor:pointer}
-#dart {filter:drop-shadow(2px 3px 1.5px #140d0d80)}
+#dart {transform-box:fill-box;transform-origin:0% 100%;filter:drop-shadow(2px 3px 1.5px #140d0d80)}
 .manual{display:flex;gap:12px;align-items:center;justify-content:center;color:var(--muted)}
 .manual select{padding:9px 10px;color:var(--cream);background:#233643;border:1px solid #987c5c;border-radius:4px}
 .waiting{font:italic 26px/1.5 Georgia,serif;color:var(--cream);padding:40px 16px;border-block:1px solid var(--line)}
