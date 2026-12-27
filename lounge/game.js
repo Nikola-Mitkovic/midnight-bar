@@ -119,3 +119,87 @@ $('#right').onclick=()=>adjust(.25);
 $('#power').oninput=()=>{$('#strength').value=$('#power').value+'%'};
 $('#guide').onchange=()=>drawTable();
 $('#shoot').onclick=shoot;
+
+function counter(n) {
+  const style=n===8?'black':n>8?'stripe':'solid';
+  return `<span class="counter ${style}" style="--paint:${ballColour(n)}">${n}</span>`;
+}
+const players=['Player One','Player Two'];
+function scoreboard() {
+  if(mode!=='eight'){
+    $('#match').innerHTML=match.down.length?'Pocketed '+match.down.map(counter).join(''):'';
+    return;
+  }
+  $('#match').innerHTML=players.map((name,i)=>{
+    const group=match.groups[i];
+    const left=balls.filter(b=>!b.down && group && groupOf(b.n)===group);
+    const display=group ? left.map(b=>counter(b.n)).join('') || counter(8) : 'Open table';
+    return `<div class="${i===(match.winner??match.player)?'current':''}"><strong>${name} · ${group||'unassigned'}</strong>${display}</div>`;
+  }).join('');
+}
+function discoverBalls(numbers) {
+  const buttons=numbers.map(n=>{
+    const pair=collection.filter(r=>r.ball===n);
+    const recipe=pair[Math.floor(Math.random()*pair.length)];
+    return `<button data-recipe="${recipe.id}" data-from-board="true">${counter(n)} ${escapeText(recipe.name)} ↗</button>`;
+  });
+  $('#board-pick').innerHTML=buttons.join('');
+}
+function resolveTurn() {
+  phase='ready';
+  const pots=shot.pots.filter(Boolean);
+  const scratch=shot.pots.includes(0);
+  let message='';
+  if(mode==='eight'){
+    const reason=scoreEight(match,shot);
+    if(match.winner!==null){
+      phase='over';
+      message=reason+'. '+players[match.winner]+' wins.';
+    }else{
+      placing=Boolean(reason);
+      message=(reason?reason+'. ':'')+players[match.player]+' to play.';
+    }
+  }else{
+    match.down.push(...pots);
+    const discover=mode==='lucky'||$('#discover').checked;
+    discoverBalls(discover?pots:[]);
+    placing=scratch;
+    if(match.down.length===15){
+      phase='over';placing=false;
+      message='Table cleared. Rack again for another round.';
+    }else if(pots.length){
+      message=discover?'Choose a recipe or take another shot.':'Keep playing.';
+    }else message='No numbered ball down. Take another shot or rerack.';
+    if(scratch)message='Scratch. '+message;
+  }
+  if(scratch && phase!=='over')Pool.replaceCue(balls);
+  if(placing)message+=' Ball in hand. Tap a clear spot, then choose Place white.';
+  $('#notice').textContent=message;
+  scoreboard();
+  controls();
+}
+function startGame(nextMode) {
+  mode=nextMode;
+  balls=Pool.rack();
+  angle=savedAngle=0;
+  phase='ready';placing=false;
+  match=newMatch();
+  for(const button of gameMode.children)button.setAttribute('aria-pressed',button.dataset.mode===mode);
+  $('#discovery').hidden=mode!=='practice';
+  $('#reset').textContent={lucky:'New break',practice:'Rerack',eight:'New game'}[mode]+' ↻';
+  $('#board-pick').replaceChildren();
+  $('#notice').textContent={
+    lucky:'Tap the cloth to aim. Pocket a ball to draw one of its two recipes.',
+    practice:'Play at your own pace. Rerack whenever you like.',
+    eight:'Player One breaks. The table is open.'
+  }[mode];
+  scoreboard();controls();drawTable();
+}
+gameMode.addEventListener('click',event=>{
+  const next=event.target.dataset.mode;
+  if(next && next!==mode)startGame(next);
+});
+$('#reset').onclick=()=>startGame(mode);
+$('#discover').onchange=()=>{if(!$('#discover').checked)$('#board-pick').replaceChildren()};
+startGame('lucky');
+renderMenu();
