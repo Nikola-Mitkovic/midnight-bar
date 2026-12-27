@@ -166,43 +166,6 @@ h2 {
     font-size:clamp(42px,11vw,62px);
   }
 }
-/* Game-table details sit behind the watercolors, like marks on vintage stock. */
-.portrait img {
-  position:relative;
-  z-index:1;
-}
-.portrait::before {
-  content:"";
-  position:absolute;
-  opacity:.19;
-  pointer-events:none;
-}
-.bar .portrait::before {
-  width:30%;
-  height:70%;
-  left:3%;
-  bottom:-30%;
-  border:4px double #75364a;
-  border-radius:8px;
-  transform:rotate(-24deg);
-  box-shadow:5px 4px #f0dfbf,6px 5px #75364a;
-}
-.cafe .portrait::before {
-  width:45%;
-  aspect-ratio:1;
-  right:-18%;
-  bottom:-29%;
-  border:5px double #805c28;
-  border-radius:50%;
-  background:repeating-conic-gradient(#395a41 0 9deg,#925640 9deg 18deg);
-  mask-image:radial-gradient(circle,transparent 43%,black 44%);
-}
-.sweets .portrait::before {
-  inset:auto 0 0;
-  height:28%;
-  background:repeating-conic-gradient(from 168deg at 50% 0,#845236 0 24deg,transparent 24deg 360deg) 0 0 / 36px 100%;
-}
-
 .bites {--tone:#344a58}
 @media(min-width:621px) and (max-width:1260px){#rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
