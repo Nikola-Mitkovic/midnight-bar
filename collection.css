@@ -7,7 +7,7 @@ body[data-room="cafe"]  {
   --room-light: #1b4b3a;
   --room-dark: #0a2c24;
 }
-body[data-room="snack"]  {
+body[data-room="sweets"]  {
   --room-light: #6c4830;
   --room-dark: #3b281d;
 }
@@ -36,7 +36,7 @@ body a.to-cafe  {
   --door-light: #1b4b3a;
   --door-dark: #0a2c24;
 }
-body a.to-snack  {
+body a.to-sweets  {
   --door-light: #6c4830;
   --door-dark: #3b281d;
 }
@@ -69,7 +69,7 @@ body :is(#hero-next, #hero-pause, #spin, #clear, #roll, #new-table):disabled  {
   opacity: 0.5;
   cursor: not-allowed;
 }
-.snack-top  {
+.kitchen-top  {
   position: fixed;
   right: clamp(16px, 3vw, 38px);
   bottom: calc(22px + env(safe-area-inset-bottom,0px));
@@ -87,26 +87,26 @@ body :is(#hero-next, #hero-pause, #spin, #clear, #roll, #new-table):disabled  {
   transform: translateY(90px);
   transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
 }
-.snack-top.visible  {
+.kitchen-top.visible  {
   opacity: 1;
   visibility: visible;
   transform: none;
 }
-.snack-top:hover  {
+.kitchen-top:hover  {
   filter: brightness(1.2);
 }
-.snack-top:focus-visible  {
+.kitchen-top:focus-visible  {
   outline: rgb(231, 197, 131) solid 3px;
   outline-offset: 4px;
 }
-body[data-room="snack"] .dice  {
+body[data-room="sweets"] .dice  {
   display: flex;
   gap: 18px;
   font-size: initial;
   align-items: center;
   padding: 8px 4px;
 }
-body[data-room="snack"] .physical-die  {
+body[data-room="sweets"] .physical-die  {
   box-sizing: border-box;
   width: 64px;
   height: 64px;
@@ -120,7 +120,7 @@ body[data-room="snack"] .physical-die  {
   box-shadow: rgba(255, 255, 255, 0.6) 2px 3px 4px inset, rgba(98, 75, 53, 0.267) -3px -4px 5px inset, rgb(161, 139, 103) 3px 6px 0px, rgba(0, 0, 0, 0.533) 5px 10px 14px;
   transform: rotate(-7deg);
 }
-body[data-room="snack"] .physical-die.ebony  {
+body[data-room="sweets"] .physical-die.ebony  {
   background: linear-gradient(140deg, rgb(81, 75, 67), rgb(25, 24, 21) 55%, rgb(8, 8, 7));
   border-color: rgb(97, 85, 68);
   box-shadow: rgba(255, 255, 255, 0.2) 2px 3px 4px inset, rgba(0, 0, 0, 0.6) -3px -4px 5px inset, rgb(9, 8, 6) 3px 6px 0px, rgba(0, 0, 0, 0.533) 5px 10px 14px;
@@ -138,11 +138,11 @@ body[data-room="snack"] .physical-die.ebony  {
   background: radial-gradient(circle at 65% 65%, rgb(255, 242, 207), rgb(200, 180, 142));
   box-shadow: rgb(120, 100, 66) 1px 2px 2px inset, rgba(255, 255, 255, 0.2) 0px 1px 0px;
 }
-body:is([data-room="snack"],[data-room="bites"]) .tags  {
+body:is([data-room="sweets"],[data-room="bites"]) .tags  {
   flex-wrap: wrap;
   gap: 6px;
 }
-body:is([data-room="snack"],[data-room="bites"]) button.tag  {
+body:is([data-room="sweets"],[data-room="bites"]) button.tag  {
   font: 12px / 1.4 Arial, sans-serif;
   min-height: 36px;
   cursor: pointer;
@@ -152,10 +152,10 @@ body:is([data-room="snack"],[data-room="bites"]) button.tag  {
   background: rgb(231, 216, 183);
   color: rgb(73, 48, 35);
 }
-body:is([data-room="snack"],[data-room="bites"]) button.tag:hover  {
+body:is([data-room="sweets"],[data-room="bites"]) button.tag:hover  {
   background: rgb(217, 193, 142);
 }
-body:is([data-room="snack"],[data-room="bites"]) button.tag[aria-pressed="true"]  {
+body:is([data-room="sweets"],[data-room="bites"]) button.tag[aria-pressed="true"]  {
   background: rgb(73, 48, 35);
   color: rgb(255, 240, 205);
   border-color: rgb(73, 48, 35);
@@ -168,7 +168,7 @@ body:is([data-room="snack"],[data-room="bites"]) button.tag[aria-pressed="true"]
   .dice-controls  {
     flex-wrap: wrap;
   }
-  body[data-room="snack"] .dice-controls #new-table  {
+  body[data-room="sweets"] .dice-controls #new-table  {
     padding: 12px 18px;
     max-width: none;
     flex-basis: auto;
@@ -181,10 +181,10 @@ body:is([data-room="snack"],[data-room="bites"]) button.tag[aria-pressed="true"]
   html  {
     scroll-behavior: auto;
   }
-  .snack-top, body :is(a.room-door, .hero .button, #hero-next, #hero-pause, #spin, #clear, #roll, #new-table)  {
+  .kitchen-top, body :is(a.room-door, .hero .button, #hero-next, #hero-pause, #spin, #clear, #roll, #new-table)  {
     transition: none;
   }
-  body[data-room="snack"] .dice.rolling  {
+  body[data-room="sweets"] .dice.rolling  {
     animation: auto ease 0s 1 normal none running none;
   }
 }
@@ -288,13 +288,13 @@ body .cards.single  {
   max-width: 420px;
   margin-inline: auto;
 }
-body :is(.cocktail-card, .coffee-card, .snack-card)  {
+body :is(.cocktail-card, .coffee-card, .kitchen-card)  {
   min-width: 0px;
 }
-body :is(.cocktail-card, .coffee-card, .snack-card) h3  {
+body :is(.cocktail-card, .coffee-card, .kitchen-card) h3  {
   overflow-wrap: anywhere;
 }
-body :is(.cocktail-card, .coffee-card, .snack-card) .tags  {
+body :is(.cocktail-card, .coffee-card, .kitchen-card) .tags  {
   flex-wrap: wrap;
 }
 body :is(.section-heading, .menu-heading)  {
@@ -421,7 +421,7 @@ body :is(.dice-controls)  {
   margin-top: 28px;
   gap: 16px;
 }
-body :is(.back-to-top, .to-top, .snack-top)  {
+body :is(.back-to-top, .to-top, .kitchen-top)  {
   width: 52px;
   height: 52px;
   right: clamp(16px, 3vw, 38px);
@@ -603,13 +603,13 @@ body #board-pick .game-result:focus-visible  {
     box-shadow: rgba(214, 180, 108, 0.4) 0px 0px 0px 3px, rgba(223, 184, 92, 0.533) 0px 0px 36px;
   }
 }
-#snack-active  {
+#kitchen-active  {
   grid-column: 1 / -1;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
-#snack-active:empty  {
+#kitchen-active:empty  {
   display: none;
 }
 .active-filter-chips button  {

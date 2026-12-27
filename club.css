@@ -62,7 +62,7 @@ section {
 .cafe {
   --tone:#224936;
 }
-.snack {
+.sweets {
   --tone:#63422c;
 }
 .portrait {
@@ -197,7 +197,7 @@ h2 {
   background:repeating-conic-gradient(#395a41 0 9deg,#925640 9deg 18deg);
   mask-image:radial-gradient(circle,transparent 43%,black 44%);
 }
-.snack .portrait::before {
+.sweets .portrait::before {
   inset:auto 0 0;
   height:28%;
   background:repeating-conic-gradient(from 168deg at 50% 0,#845236 0 24deg,transparent 24deg 360deg) 0 0 / 36px 100%;

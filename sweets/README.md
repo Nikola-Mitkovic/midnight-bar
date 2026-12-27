@@ -1,6 +1,6 @@
-# Midnight Snack — The Backgammon Room
+# Midnight Sweets — The Backgammon Room
 
-Third room of Midnight Bar, served at `/midnight-bar/snack/`. Buildless HTML/CSS/JavaScript; open through a static server or GitHub Pages. No dependencies or API keys.
+Third room of Midnight Bar, served at `/midnight-bar/sweets/`. Buildless HTML/CSS/JavaScript; open through a static server or GitHub Pages. No dependencies or API keys.
 
 ## Collection
 
@@ -14,9 +14,9 @@ Stable recipe IDs are separate from board point numbers, allowing future game ru
 
 ## Artwork workflow
 
-Illustrated cards use watercolor WebPs in `images/`, mapped by recipe ID in `recipes.js`. Other cards use cup, glass or ramekin sketches from `snack.js`.
+Illustrated cards use watercolor WebPs in `images/`, mapped by recipe ID in `recipes.js`. Other cards use cup, glass or ramekin sketches from `sweets.js`.
 
-1. Add the final image to `snack/images/`, ideally a transparent WebP/PNG or cream-background image with room around the whole vessel.
+1. Add the final image to `sweets/images/`, ideally a transparent WebP/PNG or cream-background image with room around the whole vessel.
 2. Set `image: 'images/example.webp'` on its recipe record in `recipes.js` (or in the relevant factory output for that ID).
 3. Upload the image and edited recipe file to the same GitHub paths. Bump the cache version on `recipes.js` in this directory's `index.html` when changing the file.
 

@@ -9,7 +9,7 @@ function sketch(r) {
  else if(r.kind==='cookie') vessel=`<g fill="${colour}" stroke="#513728" stroke-width="2"><ellipse cx="98" cy="99" rx="28" ry="44" transform="rotate(-23 98 99)"/><ellipse cx="143" cy="92" rx="29" ry="45" transform="rotate(22 143 92)"/></g><g stroke="#bb9470" fill="none" stroke-width="2"><path d="M78 77 L95 91 L85 111 M96 66 L108 82 L103 103 M132 64 L146 84 L134 108 M154 76 L147 101 L163 115"/></g><path d="M66 116 L77 181 Q121 197 164 181 L175 116Z" fill="#efe1c066" stroke="#9e8d71" stroke-width="2"/><ellipse cx="121" cy="116" rx="55" ry="12" fill="none" stroke="#9e8d71" stroke-width="2"/><path d="M81 129 L88 171" stroke="#fff8dc" stroke-width="4" opacity=".7"/>`;
  else vessel=`<path d="M163 115 Q202 103 201 136 Q197 155 166 148" fill="none" stroke="#987d58" stroke-width="7"/><path d="M66 100 Q68 167 121 172 Q173 169 174 100Z" fill="#e6d5b3" stroke="#987d58" stroke-width="2"/><ellipse cx="120" cy="98" rx="55" ry="32" fill="#c99762" stroke="#916341" stroke-width="2"/><path d="M151 98 C155 73 89 67 83 94 C77 120 143 124 143 98 C143 80 99 80 98 99 C97 114 130 112 131 99 C132 92 112 90 111 98" fill="none" stroke="#80502f" stroke-width="7"/><path d="M81 85 Q114 61 157 91 M81 105 Q107 129 148 109" fill="none" stroke="#f6e7c9" stroke-width="4"/><path d="M91 143 Q120 154 150 140" fill="none" stroke="#a98b58"/><text x="121" y="154" text-anchor="middle" fill="#967344" font-family="Georgia" font-size="14">M</text>`;
  const dots=r.kind==='muffin'?'<g fill="#4f3630" opacity=".7"><circle cx="97" cy="78" r="4"/><circle cx="135" cy="74" r="4"/><circle cx="151" cy="94" r="3"/><circle cx="112" cy="100" r="4"/></g>':r.kind==='trifle'||r.kind==='tiramisu'?`<g fill="${colour}" opacity=".8"><circle cx="104" cy="67" r="3"/><circle cx="129" cy="71" r="2"/><circle cx="143" cy="67" r="3"/><circle cx="117" cy="62" r="2"/></g>`:'';
- return `<svg class="snack-art" viewBox="0 0 240 220" role="img" aria-label="${escapeText(r.name)} — illustrated ${r.kind==='cocoa'?'cup':'dessert vessel'} sketch"><ellipse cx="122" cy="195" rx="65" ry="8" fill="#8d6e4520"/><ellipse cx="121" cy="115" rx="84" ry="77" fill="${colour}" opacity=".05"/>${vessel}${dots}</svg>`;
+ return `<svg class="kitchen-art" viewBox="0 0 240 220" role="img" aria-label="${escapeText(r.name)} — illustrated ${r.kind==='cocoa'?'cup':'dessert vessel'} sketch"><ellipse cx="122" cy="195" rx="65" ry="8" fill="#8d6e4520"/><ellipse cx="121" cy="115" rx="84" ry="77" fill="${colour}" opacity=".05"/>${vessel}${dots}</svg>`;
 }
 const initialCheckers={1:[2,'dark'],6:[5,'light'],8:[3,'light'],12:[5,'dark'],13:[5,'light'],17:[3,'dark'],19:[5,'dark'],24:[2,'light']};
 let checkerState={},turn='light',turnCount=0;
@@ -75,14 +75,14 @@ function renderBoard(){
  $('#points-bottom').innerHTML=Array.from({length:12},(_,i)=>makePoint(12-i)).join('');
  $('#turn-status').textContent=`Turn ${turnCount+1} · ${turn==='light'?'Ivory':'Ebony'} to play`;
 }
-function showPick(){const r=table[point];$('#board-pick').innerHTML=`<p class="eyebrow">POINT ${String(point+1).padStart(2,'0')} · THE HOUSE SUGGESTS</p><button class="snack-card game-result" type="button" aria-label="Find ${escapeText(r.name)} in the dessert menu">${art(r,true)}<h3>${escapeText(r.name)}</h3><span class="result-hint">Find it in the menu ↓</span></button>`;loadArt($('#board-pick'));
+function showPick(){const r=table[point];$('#board-pick').innerHTML=`<p class="eyebrow">POINT ${String(point+1).padStart(2,'0')} · THE HOUSE SUGGESTS</p><button class="kitchen-card game-result" type="button" aria-label="Find ${escapeText(r.name)} in the dessert menu">${art(r,true)}<h3>${escapeText(r.name)}</h3><span class="result-hint">Find it in the menu ↓</span></button>`;loadArt($('#board-pick'));
  $('#board-pick button').addEventListener('click',()=>revealRecipe(r.id));
 }
 function newTable(){
  if(rolling)return;
  board.querySelectorAll('.throw-die').forEach(node => node.remove());
  // Fisher–Yates gives all 31 recipes a chance at any of the 24 points.
- table=[...snackOrder];for(let i=table.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[table[i],table[j]]=[table[j],table[i]];}table=table.slice(0,24);point=0;resetCheckers();renderBoard();showPick();
+ table=[...sweetsOrder];for(let i=table.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[table[i],table[j]]=[table[j],table[i]];}table=table.slice(0,24);point=0;resetCheckers();renderBoard();showPick();
 }
 $('.board').addEventListener('click',e=>{const button=e.target.closest('[data-point]');if(!button||rolling)return;point=Number(button.dataset.point);renderBoard();showPick();$('.board [data-point="'+point+'"]').focus({preventScroll:true});$('#roll-status').textContent=`Point ${point+1} · ${table[point].name}. Choose the highlighted suggestion to find it in the menu.`;});
 $('#new-table').addEventListener('click',()=>{newTable();$('#roll-status').textContent='A fresh table: 24 recipes drawn from the full collection.';});

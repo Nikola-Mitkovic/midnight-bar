@@ -43,7 +43,7 @@ function drawBoard() {
 }
 function sketch() {return '<span class="fallback-mark" aria-hidden="true">◎</span>';}
 function suggest(recipe,heading) {
- $('#board-pick').innerHTML='<p class="eyebrow">'+escapeText(heading)+'</p><button type="button" class="snack-card game-result">'+art(recipe,true)+'<h3>'+escapeText(recipe.name)+'</h3><span class="result-hint">Find it in the menu ↓</span></button>';
+ $('#board-pick').innerHTML='<p class="eyebrow">'+escapeText(heading)+'</p><button type="button" class="kitchen-card game-result">'+art(recipe,true)+'<h3>'+escapeText(recipe.name)+'</h3><span class="result-hint">Find it in the menu ↓</span></button>';
  loadArt($('#board-pick'));
  $('#board-pick button').onclick=()=>revealRecipe(recipe.id);
 }

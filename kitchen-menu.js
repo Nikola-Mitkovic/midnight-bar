@@ -2,14 +2,14 @@
 const $ = selector => document.querySelector(selector);
 const escapeText = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const collection = document.body.dataset.room === 'bites' ? bites : snackOrder;
+const collection = document.body.dataset.room === 'bites' ? bites : sweetsOrder;
 const selectionKey = 'midnight-selected-' + document.body.dataset.room;
 let selectedId = null;
 try { selectedId = sessionStorage.getItem(selectionKey); } catch {}
 let single = false, index = 0, filtered = [];
 let dialogRecipe = null, returnFocus = null;
 
-function art(r,eager=false){return `<div class="art-wrap">${r.image?`<img class="snack-art custom-art" src="${escapeText(ArtworkImage.url(r.image))}" alt="Illustration of ${escapeText(r.name)}" ${ArtworkImage.attributes(eager)}><div class="fallback-art" hidden>${sketch(r)}</div>`:sketch(r)}</div>${r.image?'':'<span class="sketch-label">FROM THE HOUSE SKETCHBOOK</span>'}`;}
+function art(r,eager=false){return `<div class="art-wrap">${r.image?`<img class="kitchen-art custom-art" src="${escapeText(ArtworkImage.url(r.image))}" alt="Illustration of ${escapeText(r.name)}" ${ArtworkImage.attributes(eager)}><div class="fallback-art" hidden>${sketch(r)}</div>`:sketch(r)}</div>${r.image?'':'<span class="sketch-label">FROM THE HOUSE SKETCHBOOK</span>'}`;}
 function loadArt(root){root.querySelectorAll('.custom-art').forEach(img=>{const fallback=()=>{img.hidden=true;img.nextElementSibling.hidden=false;};img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback();});}
 const regionFilter = $('#region');
 function categoryLabel(recipe) {
@@ -20,12 +20,12 @@ function resetMenuFilters() {
  $('#category').value=$('#flavour').value='all';
  if(regionFilter) regionFilter.value='all';
 }
-function card(r,board=false){return `<article class="snack-card ${selectedId===r.id?'chosen':''}" data-card="${r.id}"><p class="card-category"><span aria-hidden="true">◈</span>${escapeText(categoryLabel(r))}</p>${art(r)}<h3>${escapeText(r.name)}</h3><p class="description">${escapeText(r.expect.split('. ')[0].replace(/\.$/,''))}.</p><div class="tags">${r.tags.map(t=>`<button type="button" class="tag" data-tag="${escapeText(t)}" aria-pressed="${$('#flavour').value===t}">${escapeText(t)}</button>`).join('')}</div><p class="card-meta">${escapeText(r.serves)} · ${escapeText(r.time)}</p><button class="recipe-button" data-recipe="${r.id}" ${board?'data-from-board="true"':''} aria-label="Discover ${escapeText(r.name)} recipe">Discover the recipe <span aria-hidden="true">↗</span></button></article>`;}
+function card(r,board=false){return `<article class="kitchen-card ${selectedId===r.id?'chosen':''}" data-card="${r.id}"><p class="card-category"><span aria-hidden="true">◈</span>${escapeText(categoryLabel(r))}</p>${art(r)}<h3>${escapeText(r.name)}</h3><p class="description">${escapeText(r.expect.split('. ')[0].replace(/\.$/,''))}.</p><div class="tags">${r.tags.map(t=>`<button type="button" class="tag" data-tag="${escapeText(t)}" aria-pressed="${$('#flavour').value===t}">${escapeText(t)}</button>`).join('')}</div><p class="card-meta">${escapeText(r.serves)} · ${escapeText(r.time)}</p><button class="recipe-button" data-recipe="${r.id}" ${board?'data-from-board="true"':''} aria-label="Discover ${escapeText(r.name)} recipe">Discover the recipe <span aria-hidden="true">↗</span></button></article>`;}
 function renderMenu(){
  const q=$('#search').value.trim().toLocaleLowerCase();
  const active=[...(regionFilter ? [['region','Collection']] : []),['category','Category'],['flavour','Flavour'],['search','Search']].filter(([id])=>id==='search'?q:$('#'+id).value!=='all');
  $('#clear-filters').hidden=!active.length;
- $('#snack-active').innerHTML=active.map(([id,label])=>`<button type="button" data-remove-filter="${id}" aria-label="Remove ${label}: ${escapeText(id==='region'?boardCollections[regionFilter.value]:$('#'+id).value)}">${label}: ${escapeText(id==='region'?boardCollections[regionFilter.value]:$('#'+id).value)} <span aria-hidden="true">×</span></button>`).join('');
+ $('#kitchen-active').innerHTML=active.map(([id,label])=>`<button type="button" data-remove-filter="${id}" aria-label="Remove ${label}: ${escapeText(id==='region'?boardCollections[regionFilter.value]:$('#'+id).value)}">${label}: ${escapeText(id==='region'?boardCollections[regionFilter.value]:$('#'+id).value)} <span aria-hidden="true">×</span></button>`).join('');
  filtered=collection.filter(r=>(!regionFilter||regionFilter.value==='all'||regionFilter.value===r.region)&&($('#category').value==='all'||r.category===$('#category').value)&&($('#flavour').value==='all'||r.tags.includes($('#flavour').value))&&[r.name,r.category,...r.tags,...r.ingredients].join(' ').toLocaleLowerCase().includes(q));
  index=Math.max(0,Math.min(index,filtered.length-1));
  $('#count').textContent=`${filtered.length} OF ${collection.length} RECIPES`;
@@ -53,7 +53,7 @@ $('#cards').addEventListener('touchend',e=>{if(!touchStart||!single)return;const
 
 function selectRecipe(id){selectedId=id;try{sessionStorage.setItem(selectionKey,id);}catch{}renderMenu();}
 function renderDetail(back=false){
- const r=dialogRecipe,source=r.source.startsWith('https://') ? [new URL(r.source).hostname.replace(/^www\./,''), r.source] : snackSources[r.source];
+ const r=dialogRecipe,source=r.source.startsWith('https://') ? [new URL(r.source).hostname.replace(/^www\./,''), r.source] : sweetsSources[r.source];
  $('#recipe').classList.toggle('showing-back',back);
  $('#detail').innerHTML=`<div class="detail-heading"><p class="eyebrow">THE MIDNIGHT KITCHEN · ${escapeText(categoryLabel(r))}</p><h2 id="recipe-title">${escapeText(r.name)}</h2><p>${escapeText(r.serves)} · ${escapeText(r.time)}</p></div><button class="flip-toggle" aria-expanded="${back}" aria-controls="recipe-face">${back?'↶ Return to the front':'Flip card · full recipe ↻'}</button><section id="recipe-face" class="${back?'detail-back':'detail-front'}">${back?`<p class="back-ornament" aria-hidden="true">◈ · ◆ · ◈</p><h3>The full ritual</h3><ol class="steps">${r.steps.map(s=>`<li>${escapeText(s)}</li>`).join('')}</ol><div class="learning"><section><h3>Technique</h3><p>${escapeText(r.technique)}</p></section>${r.learn ? '<section><h3>One thing to learn</h3><p>'+escapeText(r.learn)+'</p></section>' : ''}</div><section class="detail-panel"><h3>What to expect</h3><p class="ritual">${escapeText(r.expect)}</p></section><section class="detail-panel"><h3>Keep a little for later</h3><p class="storage">${escapeText(r.storage)}</p></section><p class="source-note">House adaptation, with independently written flavour variations. Reference for the base method: <a href="${source[1]}" target="_blank" rel="noopener noreferrer">${escapeText(source[0])} ↗</a>. These house variations have not been kitchen-tested.</p>`:`<div class="illustrated-detail">${art(r,true)}<div class="compact-detail"><h3>The measures</h3><ul class="ingredients">${r.ingredients.map(i=>`<li>${escapeText(i)}</li>`).join('')}</ul></div></div><section class="short-method"><h3>The Ritual</h3><p class="ritual">${escapeText(r.ritual)}</p></section><p class="house-note">“${escapeText(r.note)}”</p>`}</section>`;
  loadArt($('#detail'));RecipeUnits.install($('#detail'));
@@ -81,9 +81,9 @@ document.addEventListener('click',e=>{
  $('#flavour').focus({preventScroll:true});
  $('#menu').scrollIntoView({behavior:motion.matches?'instant':'smooth'});
 });
-const topButton=$('#snack-top');
+const topButton=$('#kitchen-top');
 const updateTop=()=>topButton.classList.toggle('visible',scrollY>320);
 window.addEventListener('scroll',updateTop,{passive:true});updateTop();
 topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:motion.matches?'instant':'smooth'}));
 
-$('#snack-active').addEventListener('click',e=>{const b=e.target.closest('[data-remove-filter]');if(!b)return;const input=$('#'+b.dataset.removeFilter);input.value=input.id==='search'?'':'all';index=0;renderMenu();input.focus({preventScroll:true});});
+$('#kitchen-active').addEventListener('click',e=>{const b=e.target.closest('[data-remove-filter]');if(!b)return;const input=$('#'+b.dataset.removeFilter);input.value=input.id==='search'?'':'all';index=0;renderMenu();input.focus({preventScroll:true});});
