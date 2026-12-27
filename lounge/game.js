@@ -4,6 +4,7 @@ const view = poolTable(canvas);
 const gameMode = $('.modes');
 let balls, angle, savedAngle, mode, match, placing, shot, strokeStart;
 let phase = 'ready', lastTime = 0, elapsed = 0, pending = 0, visible = true;
+let gesture = null;
 
 function drawTable(pull = 12) {
   const aiming = phase === 'ready' || phase === 'stroke';
@@ -83,24 +84,38 @@ function aim(event) {
 canvas.addEventListener('pointerdown',event=>{
   if (!event.isPrimary || event.button!==0 || phase!=='ready') return;
   savedAngle=angle;
+  gesture={id:event.pointerId,x:balls[0].x,y:balls[0].y};
   canvas.setPointerCapture(event.pointerId);
   if(event.pointerType==='mouse') aim(event);
 });
 canvas.addEventListener('pointermove',event=>{
-  if(canvas.hasPointerCapture(event.pointerId)) aim(event);
+  if(gesture?.id===event.pointerId) aim(event);
 });
 canvas.addEventListener('pointerup',event=>{
-  if(canvas.hasPointerCapture(event.pointerId)) aim(event);
+  if(gesture?.id!==event.pointerId)return;
+  aim(event);
+  gesture=null;
+});
+// A scroll beginning on the cloth must leave both aim and placement intact.
+canvas.addEventListener('pointercancel',event=>{
+  if(gesture?.id!==event.pointerId)return;
+  if(phase==='ready'){
+    angle=savedAngle;
+    if(placing){balls[0].x=gesture.x;balls[0].y=gesture.y}
+    drawTable();
+  }
+  gesture=null;
 });
 function adjust(delta) {
   if(phase!=='ready'||placing)return;
+  savedAngle=angle;
   angle+=delta*Math.PI/180;
   drawTable();
 }
 canvas.addEventListener('keydown',event=>{
   if(phase!=='ready')return;
   const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
-  if(event.key==='Enter')shoot();
+  if(event.key==='Enter'){if(!event.repeat)shoot()}
   else if(event.key==='Escape'){angle=savedAngle;drawTable()}
   else if(arrows[event.key]){
     const [x,y]=arrows[event.key];
@@ -110,7 +125,7 @@ canvas.addEventListener('keydown',event=>{
       const nextX=cue.x+step*(view.portrait.matches?-y:x);
       const nextY=cue.y+step*(view.portrait.matches?x:y);
       if(Pool.free(balls,nextX,nextY)){cue.x=nextX;cue.y=nextY;drawTable()}
-    }else adjust((x+y)*(event.shiftKey?.1:1));
+    }else adjust((x+y)*(event.shiftKey ? .1 : 1));
   }else return;
   event.preventDefault();
 });
@@ -179,6 +194,7 @@ function resolveTurn() {
   controls();
 }
 function startGame(nextMode) {
+  gesture=null;
   mode=nextMode;
   balls=Pool.rack();
   angle=savedAngle=0;

@@ -5,14 +5,28 @@ const Pool = (() => {
   const pockets = [[0,0],[500,-5],[1000,0],[0,500],[500,505],[1000,500]];
   const step = 1/360;
   const diameter = radius*2;
-  const pocketAt = (x,y) => pockets.findIndex(([px,py]) =>
-    (x-px)**2 + (y-py)**2 < (px === 500 ? 27 : 29)**2);
+  function pocketAt(x,y) {
+    if (y>29 && y<height-29) return -1;
+    for (let i=0; i<pockets.length; i++) {
+      const [px,py]=pockets[i];
+      if ((x-px)**2+(y-py)**2 < (px===500 ? 27 : 29)**2) return i;
+    }
+    return -1;
+  }
   function ball(n,x,y) {
     return {n,x,y,vx:0,vy:0,down:false};
   }
   function rack() {
     const balls = [ball(0,250,250)];
-    const order = [1,10,3,6,8,14,11,4,12,7,2,15,5,9,13];
+    // Reserve opposite rear corners for a solid and a stripe; eight at the centre.
+    const order = [1,2,3,4,5,6,7,9,10,11,12,13,14,15];
+    for (let i=order.length-1; i>0; i--) {
+      const j=Math.floor(Math.random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    const opposite=order.findIndex(n => (n<8)!==(order[13]<8));
+    [order[9],order[opposite]]=[order[opposite],order[9]];
+    order.splice(4,0,8);
     for (let row=0; row<5; row++) {
       for (let col=0; col<=row; col++) {
         const pitch = diameter+.025;

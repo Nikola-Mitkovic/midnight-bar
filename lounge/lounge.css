@@ -49,3 +49,46 @@ body .intro {padding:32px 12px 22px}
  .cue-controls,.settings {display:flex;gap:4px}
  #power{width:100%}
 }
+
+body main > section.intro {padding:26px 10px 20px}
+body main > section.intro .eyebrow {display:flex;align-items:center;justify-content:center;gap:18px}
+.intro .eyebrow::before,.intro .eyebrow::after {
+  content:"";width:64px;height:5px;border-block:1px solid #b696604d
+}
+body main > section.intro h1 {margin:12px 0;line-height:1.08}
+body .salon [hidden] {display:none}
+.salon .console {
+  border-block:1px solid #b89c635c;
+  padding:14px 6px 4px;
+  background:linear-gradient(90deg,transparent,#10181166,transparent)
+}
+.aim button:hover,.modes button:hover,#board-pick button:hover {border-color:#f8d392}
+#match {gap:7px;margin-top:16px;color:var(--muted);font:italic 15px Georgia}
+#match:empty,#board-pick:empty {display:none}
+#match > div {min-width:0;flex:1;padding:10px;border:1px solid var(--line);border-radius:5px}
+#match strong {display:block;font:16px Georgia;margin-bottom:7px}
+#match .current {background:#592631;color:#ffe5b7;border-color:var(--gold)}
+#match .current strong::before {content:'◆ ';color:var(--gold)}
+#board-pick button {padding:12px 18px;border:3px double #bd9e6c;background:#4c2128;color:var(--cream);font:18px Georgia;border-radius:5px}
+.counter,.card-category span.counter:first-child {
+  display:inline-grid;vertical-align:middle;place-items:center;
+  background:radial-gradient(circle at 31% 20%,#ffffff80,transparent 33%,#0002 60%,#0008),var(--band,var(--paint));
+  border:1px solid #9a805280;box-shadow:0 2px 3px #160e0855;
+  width:32px;height:32px;border-radius:50%;flex:none;margin:2px;
+}
+.counter.stripe {--band:linear-gradient(#f5e8c7 21%,var(--paint) 21% 79%,#f5e8c7 79%)}
+.counter b {background:#fff4db;color:#251a11;font:bold 12px/18px Georgia;border-radius:50%;width:18px;text-align:center;letter-spacing:0}
+.kitchen-card .card-category {align-items:center;gap:10px;text-align:right}
+body .recipe-button {background:linear-gradient(#295347,#102c25)}
+body .kitchen-card:has(.counter.black) .recipe-button {background:linear-gradient(#733944,#441920)}
+body .collection-dialog .detail-back {background:linear-gradient(130deg,#23493d,#0d261f)}
+.detail-back :is(.learning section,.detail-panel) {background:#214138;border-color:#b49769}
+body section.menu .toolbar {grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:950px){body section.menu .toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px) and (orientation:portrait){
+ .cloth {width:min(100%,36svh)}
+ #pool {aspect-ratio:612/1112}
+ .salon .console {margin-top:8px;padding-block:6px}
+ #match .counter {width:24px;height:24px}
+}
+@media(max-width:440px){body section.menu .toolbar{grid-template-columns:1fr}}
