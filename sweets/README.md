@@ -4,7 +4,7 @@ Third room of Midnight Bar, served at `/midnight-bar/sweets/`. Buildless HTML/CS
 
 ## Collection
 
-31 house recipes: 1 cinnamon roll, 10 hot chocolates, 8 muffins, 3 brownie cookies, 5 tiramisus and 4 trifles. Spellings normalized to blueberry, white, pumpkin and caramel. Recipe fronts show measures and The Ritual; backs show instructions, technique, a learning note, flavour/pairing notes, storage and a base-method reference. Flavour variations are house adaptations, not kitchen-tested publisher recipes. Tiramisu creams omit raw eggs and alcohol; ladyfingers normally contain eggs. Recipe times include approximate resting/chilling where applicable. Muffins and cookies are baked in proper tins/trays, then presented in cups/glasses.
+31 house recipes: 1 cinnamon roll, 10 hot chocolates, 8 muffins, 3 brownie cookies, 5 tiramisus and 4 trifles. Spellings normalized to blueberry, white, pumpkin and caramel. Recipe fronts show measures and The Ritual; backs show instructions, technique, a learning note, flavour/pairing notes, storage and a base-method reference. Flavour variations are house adaptations, not kitchen-tested publisher recipes. Tiramisu creams omit raw eggs and alcohol; ladyfingers normally contain eggs. Recipe times include approximate resting/chilling where applicable. Bake muffins in lined tins and cookies on baking trays.
 
 ## Backgammon foundation
 
@@ -16,11 +16,11 @@ Stable recipe IDs are separate from board point numbers, allowing future game ru
 
 Illustrated cards use watercolor WebPs in `images/`, mapped by recipe ID in `recipes.js`. Other cards use cup, glass or ramekin sketches from `sweets.js`.
 
-1. Add the final image to `sweets/images/`, ideally a transparent WebP/PNG or cream-background image with room around the whole vessel.
+1. Add the final image to `sweets/images/`, ideally a transparent WebP/PNG or cream-background image with room around the entire illustration.
 2. Set `image: 'images/example.webp'` on its recipe record in `recipes.js` (or in the relevant factory output for that ID).
 3. Upload the image and edited recipe file to the same GitHub paths. Bump the cache version on `recipes.js` in this directory's `index.html` when changing the file.
 
-The shared renderer uses `object-fit: contain`, accessible alt text, and a sketch fallback for missing images. Art must show desserts served in cups, glasses, or ramekins, not plates. Six family-level renderers keep placeholders easy to replace.
+The shared renderer uses `object-fit: contain`, accessible alt text, and a sketch fallback for missing images. Vary the serving pieces across the collection. Decorative plates, cake stands, baskets and wooden boards work well alongside cups and dessert glasses. Avoid plain white saucers and repeated ceramic designs. Six family-level renderers keep placeholders easy to replace.
 
 ## Recipe research
 

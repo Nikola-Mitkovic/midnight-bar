@@ -11,40 +11,40 @@ const sweetsSources = {
 };
 const sweets = [];
 const sweetsArtwork = {
-  'cinnamon-rolls': 'images/cinnamon-rolls.webp?v=2',
-  'hot-chocolate-classic': 'images/hot-chocolate-classic.webp?v=2',
-  'blueberry-muffins': 'images/blueberry-muffins.webp?v=2',
+  'cinnamon-rolls': 'images/cinnamon-rolls.webp?v=3',
+  'hot-chocolate-classic': 'images/hot-chocolate-classic.webp?v=3',
+  'blueberry-muffins': 'images/blueberry-muffins.webp?v=3',
   'classic-brownie-cookies': 'images/classic-brownie-cookies.webp?v=2',
   'classic-tiramisu': 'images/classic-tiramisu.webp?v=2',
   'chocolate-trifle': 'images/chocolate-trifle.webp?v=2',
   'hot-chocolate-mint': 'images/hot-chocolate-mint.webp?v=2',
-  'chocolate-chip-muffins': 'images/chocolate-chip-muffins.webp',
+  'chocolate-chip-muffins': 'images/chocolate-chip-muffins.webp?v=3',
   'red-velvet-brownie-cookies': 'images/red-velvet-brownie-cookies.webp?v=2',
   'strawberry-tiramisu': 'images/strawberry-tiramisu.webp',
   'strawberry-trifle': 'images/strawberry-trifle.webp?v=2',
   'hot-chocolate-hazelnut': 'images/hot-chocolate-hazelnut.webp',
-  'banana-nut-muffins': 'images/banana-nut-muffins.webp?v=2',
+  'banana-nut-muffins': 'images/banana-nut-muffins.webp?v=3',
   'fudgy-brownie-cookies': 'images/fudgy-brownie-cookies.webp',
   'nutella-tiramisu': 'images/nutella-tiramisu.webp?v=2',
   'caramel-trifle': 'images/caramel-trifle.webp?v=2',
-  'hot-chocolate-caramel': 'images/hot-chocolate-caramel.webp',
-  'lemon-muffins': 'images/lemon-muffins.webp?v=2',
+  'hot-chocolate-caramel': 'images/hot-chocolate-caramel.webp?v=3',
+  'lemon-muffins': 'images/lemon-muffins.webp?v=3',
   'lemon-tiramisu': 'images/lemon-tiramisu.webp?v=2',
   'red-velvet-trifle': 'images/red-velvet-trifle.webp?v=2',
   'hot-chocolate-mocha': 'images/hot-chocolate-mocha.webp',
-  'double-chocolate-muffins': 'images/double-chocolate-muffins.webp',
+  'double-chocolate-muffins': 'images/double-chocolate-muffins.webp?v=3',
   'pumpkin-tiramisu': 'images/pumpkin-tiramisu.webp',
   'hot-chocolate-white': 'images/hot-chocolate-white.webp',
-  'apple-cinnamon-muffins': 'images/apple-cinnamon-muffins.webp',
+  'apple-cinnamon-muffins': 'images/apple-cinnamon-muffins.webp?v=3',
   'hot-chocolate-spiced': 'images/hot-chocolate-spiced.webp',
-  'pumpkin-muffins': 'images/pumpkin-muffins.webp',
+  'pumpkin-muffins': 'images/pumpkin-muffins.webp?v=3',
   'hot-chocolate-peanut-butter': 'images/hot-chocolate-peanut-butter.webp',
-  'raspberry-muffins': 'images/raspberry-muffins.webp',
+  'raspberry-muffins': 'images/raspberry-muffins.webp?v=3',
   'hot-chocolate-orange': 'images/hot-chocolate-orange.webp',
   'hot-chocolate-dark': 'images/hot-chocolate-dark.webp',
 };
 const addSweet = recipe => sweets.push({ image: sweetsArtwork[recipe.id] ?? null, ...recipe });
-addSweet({id:'cinnamon-rolls',name:'Cinnamon Rolls',category:'Cinnamon rolls',kind:'rolls',tags:['Spiced','Buttery'],colour:'#b87942',serves:'2 generous rolls',time:'2½ hours, including rising',ingredients:['120 g plain flour, plus 2 tsp for the filling','1 tbsp caster sugar','1 tsp instant yeast','½ tsp fine salt, plus a pinch for the filling','76 ml lukewarm milk, plus 1–2 tbsp for brushing','28 g soft unsalted butter','½ tsp vanilla extract','40 g soft brown sugar','¾ tsp ground cinnamon','57 g icing sugar','2–3 tsp milk for the icing'],ritual:'Knead, let rise, roll with cinnamon sugar, prove again, then bake and glaze.',steps:['Mix the 120 g flour, caster sugar, yeast, ½ tsp salt, 76 ml milk, butter and vanilla. Knead until smooth. Cover and leave 45–60 minutes until puffy.','Mix the brown sugar, 2 tsp flour, cinnamon and pinch of salt. Press the dough into a rectangle about 10 × 25 cm. Brush with the extra milk and scatter over the filling.','Cut lengthwise into two strips. Roll each strip into a spiral, tuck the end underneath and set on a lined baking tray. Cover and prove for another 45–60 minutes.','Heat the oven to 190°C conventional / 170°C fan. Bake 15–18 minutes, until golden and the centre reaches about 88°C. Cool slightly.','Stir icing sugar with 2–3 tsp milk; spoon over the warm rolls. Serve each in a wide porcelain cup, cutting to fit if needed.'],technique:'Proofing is the rest that lets yeast inflate the dough. Look for puffiness, rather than following the clock alone.',learn:'A cold kitchen slows yeast. The dough’s appearance is a better guide than a fixed waiting time.',expect:'Soft, buttery spirals with a cinnamon centre. A small black coffee balances the icing.',note:'The house recommends getting the icing on your fingers.',storage:'Keep covered at room temperature for up to 2 days; warm gently before serving.',source:'rolls'});
+addSweet({id:'cinnamon-rolls',name:'Cinnamon Rolls',category:'Cinnamon rolls',kind:'rolls',tags:['Spiced','Buttery'],colour:'#b87942',serves:'2 generous rolls',time:'2½ hours, including rising',ingredients:['120 g plain flour, plus 2 tsp for the filling','1 tbsp caster sugar','1 tsp instant yeast','½ tsp fine salt, plus a pinch for the filling','76 ml lukewarm milk, plus 1–2 tbsp for brushing','28 g soft unsalted butter','½ tsp vanilla extract','40 g soft brown sugar','¾ tsp ground cinnamon','57 g icing sugar','2–3 tsp milk for the icing'],ritual:'Knead, let rise, roll with cinnamon sugar, prove again, then bake and glaze.',steps:['Mix the 120 g flour, caster sugar, yeast, ½ tsp salt, 76 ml milk, butter and vanilla. Knead until smooth. Cover and leave 45–60 minutes until puffy.','Mix the brown sugar, 2 tsp flour, cinnamon and pinch of salt. Press the dough into a rectangle about 10 × 25 cm. Brush with the extra milk and scatter over the filling.','Cut lengthwise into two strips. Roll each strip into a spiral, tuck the end underneath and set on a lined baking tray. Cover and prove for another 45–60 minutes.','Heat the oven to 190°C conventional / 170°C fan. Bake 15–18 minutes, until golden and the centre reaches about 88°C. Cool slightly.','Stir icing sugar with 2–3 tsp milk; spoon over the warm rolls. Serve the rolls warm while the glaze is still soft.'],technique:'Proofing is the rest that lets yeast inflate the dough. Look for puffiness, rather than following the clock alone.',learn:'A cold kitchen slows yeast. The dough’s appearance is a better guide than a fixed waiting time.',expect:'Soft, buttery spirals with a cinnamon centre. A small black coffee balances the icing.',note:'The house recommends getting the icing on your fingers.',storage:'Keep covered at room temperature for up to 2 days; warm gently before serving.',source:'rolls'});
 
 const cocoas = [
  ['classic','Classic', '#79503a',['Chocolate','Comforting'],[], 'Rounded cocoa and melted chocolate, neither too sweet nor too dark.', 'Shortbread or a plain cinnamon roll.', 'A pinch of salt makes chocolate taste fuller without making the cup salty.'],
@@ -75,7 +75,7 @@ const muffins = [
  ['pumpkin','Pumpkin','#c58c4c',['Spiced'],['150 g plain pumpkin purée','1 tsp ground cinnamon','¼ tsp ground ginger'],250,60,'Whisk pumpkin into the wet mixture and the spices into the dry ingredients.','Soft, gently earthy pumpkin with warming spice. Pair with a dark coffee.','Plain pumpkin purée and sweetened pumpkin-pie filling are not interchangeable.'],
  ['raspberry','Raspberry','#a86267',['Fruity','Tart'],['125 g raspberries'],250,150,'Fold the raspberries in with only a few strokes so some remain whole.','Tart berry bursts against a sweet vanilla crumb. White hot chocolate softens the contrast.','Fragile raspberries break down quickly; fold them into the finished batter last.']
 ];
-muffins.forEach(([id,label,colour,tags,extra,flour,milk,special,expect,learn])=>addSweet({id:id+'-muffins',name:label+' Muffins',category:'Muffins',kind:'muffin',tags,colour,serves:'8 standard muffins',time:'40 minutes',ingredients:[`${flour} g plain flour`,'2 tsp baking powder','¼ tsp fine salt','100 g caster sugar','1 large egg','75 ml neutral oil',`${milk} ml milk`,'1 tsp vanilla extract',...extra],ritual:'Mix wet and dry separately, fold together, fill muffin cases and bake until risen.',steps:['Heat the oven to 200°C conventional / 180°C fan. Line eight standard muffin wells with paper cases.','Combine flour, baking powder and salt in one bowl. In another, whisk sugar, egg, oil, milk and vanilla.',...(['banana-nut','lemon','pumpkin','double-chocolate','apple-cinnamon'].includes(id)?[special.replace('then fold the walnuts in with the flour.','add the walnuts to the flour.').replace('and fold the chocolate chips in last.','and add the chocolate chips.').replace('then fold in the diced apple.','add the diced apple to the wet mixture.')]:[]),'Fold the wet and dry mixtures together only until no dry flour remains.'+(['blueberry','chocolate-chip','raspberry'].includes(id)?' '+special:''),'Divide between the cases, filling about three-quarters full.','Bake for 20–25 minutes. The tops should spring back and a skewer should show no raw batter; melted chocolate or berry juice is fine.','Rest 5 minutes in the tin, then move to a rack. Serve in a wide cup or ramekin after baking; ordinary drinking glasses are not bakeware.'],technique:'Fold with a spatula, stopping as soon as the flour disappears. A few lumps are preferable to a tough, overworked crumb.',learn,expect,note:'The last crumb belongs to whoever made the coffee.',storage:'Cool fully. Store airtight for up to 2 days, or freeze for up to 2 months.',source:'muffin'}));
+muffins.forEach(([id,label,colour,tags,extra,flour,milk,special,expect,learn])=>addSweet({id:id+'-muffins',name:label+' Muffins',category:'Muffins',kind:'muffin',tags,colour,serves:'8 standard muffins',time:'40 minutes',ingredients:[`${flour} g plain flour`,'2 tsp baking powder','¼ tsp fine salt','100 g caster sugar','1 large egg','75 ml neutral oil',`${milk} ml milk`,'1 tsp vanilla extract',...extra],ritual:'Mix wet and dry separately, fold together, fill muffin cases and bake until risen.',steps:['Heat the oven to 200°C conventional / 180°C fan. Line eight standard muffin wells with paper cases.','Combine flour, baking powder and salt in one bowl. In another, whisk sugar, egg, oil, milk and vanilla.',...(['banana-nut','lemon','pumpkin','double-chocolate','apple-cinnamon'].includes(id)?[special.replace('then fold the walnuts in with the flour.','add the walnuts to the flour.').replace('and fold the chocolate chips in last.','and add the chocolate chips.').replace('then fold in the diced apple.','add the diced apple to the wet mixture.')]:[]),'Fold the wet and dry mixtures together only until no dry flour remains.'+(['blueberry','chocolate-chip','raspberry'].includes(id)?' '+special:''),'Divide between the cases, filling about three-quarters full.','Bake for 20–25 minutes. The tops should spring back and a skewer should show no raw batter; melted chocolate or berry juice is fine.','Rest 5 minutes in the tin, then move to a rack. Serve warm in their paper cases or split one open to show the crumb.'],technique:'Fold with a spatula, stopping as soon as the flour disappears. A few lumps are preferable to a tough, overworked crumb.',learn,expect,note:'The last crumb belongs to whoever made the coffee.',storage:'Cool fully. Store airtight for up to 2 days, or freeze for up to 2 months.',source:'muffin'}));
 
 [
  ['classic','Classic','#6b4433',['Chocolate'],120,80,20,[], 'Chewy edges and a soft chocolate centre. Serve in a short tumbler beside a cappuccino.'],
