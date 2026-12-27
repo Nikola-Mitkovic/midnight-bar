@@ -205,3 +205,14 @@ h2 {
 
 .bites {--tone:#344a58}
 @media(min-width:621px) and (max-width:1260px){#rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.lounge {--tone:#16483f}
+@media(min-width:1261px){
+ main{max-width:1690px;padding-inline:3vw}
+ #rooms{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.3vw}
+ .door h2{font-size:clamp(26px,2.2vw,37px)}
+ .enter{flex-wrap:wrap}
+}
+@media(min-width:621px) and (max-width:1260px){
+ .lounge{grid-column:1/-1;width:calc(50% - 10px);justify-self:center}
+}

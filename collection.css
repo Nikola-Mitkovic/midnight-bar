@@ -138,11 +138,11 @@ body[data-room="sweets"] .physical-die.ebony  {
   background: radial-gradient(circle at 65% 65%, rgb(255, 242, 207), rgb(200, 180, 142));
   box-shadow: rgb(120, 100, 66) 1px 2px 2px inset, rgba(255, 255, 255, 0.2) 0px 1px 0px;
 }
-body:is([data-room="sweets"],[data-room="bites"]) .tags  {
+body:is([data-room="sweets"],[data-room="bites"],[data-room="lounge"]) .tags  {
   flex-wrap: wrap;
   gap: 6px;
 }
-body:is([data-room="sweets"],[data-room="bites"]) button.tag  {
+body:is([data-room="sweets"],[data-room="bites"],[data-room="lounge"]) button.tag  {
   font: 12px / 1.4 Arial, sans-serif;
   min-height: 36px;
   cursor: pointer;
@@ -152,10 +152,10 @@ body:is([data-room="sweets"],[data-room="bites"]) button.tag  {
   background: rgb(231, 216, 183);
   color: rgb(73, 48, 35);
 }
-body:is([data-room="sweets"],[data-room="bites"]) button.tag:hover  {
+body:is([data-room="sweets"],[data-room="bites"],[data-room="lounge"]) button.tag:hover  {
   background: rgb(217, 193, 142);
 }
-body:is([data-room="sweets"],[data-room="bites"]) button.tag[aria-pressed="true"]  {
+body:is([data-room="sweets"],[data-room="bites"],[data-room="lounge"]) button.tag[aria-pressed="true"]  {
   background: rgb(73, 48, 35);
   color: rgb(255, 240, 205);
   border-color: rgb(73, 48, 35);
@@ -744,3 +744,5 @@ body a.to-club { --door-light:#45403a; --door-dark:#211f1d; }
 @media(max-width:359px){body[data-room="bar"] .hero{grid-template-columns:minmax(0,1fr)}body[data-room="bar"] .hero-art{min-width:0;justify-items:center}body[data-room="bar"] .featured-card,body[data-room="bar"] .ghost-card{max-width:77vw}}
 
 body a.to-bites{--door-light:#415766;--door-dark:#202f39}
+
+body a.to-lounge{--door-light:#285a4b;--door-dark:#102f29}
