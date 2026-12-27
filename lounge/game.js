@@ -122,7 +122,7 @@ $('#shoot').onclick=shoot;
 
 function counter(n) {
   const style=n===8?'black':n>8?'stripe':'solid';
-  return `<span class="counter ${style}" style="--paint:${ballColour(n)}">${n}</span>`;
+  return `<span class="counter ${style}" style="--paint:${ballColour(n)}"><b>${n}</b></span>`;
 }
 const players=['Player One','Player Two'];
 function scoreboard() {

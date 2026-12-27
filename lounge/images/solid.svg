@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 384">
+<defs>
+<pattern id="lines" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(34)"><path d="M0 0V4" stroke="#23503e" stroke-width="2"/></pattern>
+<g id="branch"><path d="M240 332A150 150 0 0 1 100 128" fill="none" stroke-width="3"/><g transform="rotate(-78 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g><g transform="rotate(-68 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g><g transform="rotate(-58 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g><g transform="rotate(-48 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g><g transform="rotate(-38 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g><g transform="rotate(-28 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g><g transform="rotate(-18 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g><g transform="rotate(-8 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g><g transform="rotate(2 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g><g transform="rotate(12 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g><g transform="rotate(22 240 182)"><path d="M90 182q-32 -6 -31 -36q25 9 31 36M90 182q23 -12 19 -34q-18 10 -19 34" fill="url(#lines)"/></g></g>
+<g id="cue"><path d="M62 306L416 46L70 318Z" fill="#dcc493"/><path d="M62 306L157 236L164 245L70 318Z" fill="#23503e"/></g>
+<clipPath id="sphere"><circle cx="240" cy="181" r="95"/></clipPath>
+</defs>
+<g fill="none" stroke="#23503e" stroke-width="1.8" stroke-linejoin="round">
+<use href="#branch"/><use href="#branch" transform="translate(480 0) scale(-1 1)"/>
+<use href="#cue"/><use href="#cue" transform="translate(480 0) scale(-1 1)"/>
+<circle cx="240" cy="181" r="108" fill="#f6ecd5"/><circle cx="240" cy="181" r="103"/>
+<g clip-path="url(#sphere)"><rect x="140" y="80" width="200" height="204" fill="#23503e"/>
+<circle cx="215" cy="149" r="101" fill="url(#lines)" stroke="#f5e3bc" stroke-width="42" opacity=".25"/>
+<ellipse cx="192" cy="121" rx="16" ry="6" transform="rotate(-40 192 121)" fill="#f6ecd5"/>
+<circle cx="240" cy="181" r="46" fill="#faf0d5"/>
+<style>text{display:none}text:target{display:block}</style>
+<text x="240" y="207" text-anchor="middle" font-family="Georgia,serif" font-size="78" fill="#23503e" id="ball-1">1</text>
+<text x="240" y="207" text-anchor="middle" font-family="Georgia,serif" font-size="78" fill="#23503e" id="ball-2">2</text>
+<text x="240" y="207" text-anchor="middle" font-family="Georgia,serif" font-size="78" fill="#23503e" id="ball-3">3</text>
+<text x="240" y="207" text-anchor="middle" font-family="Georgia,serif" font-size="78" fill="#23503e" id="ball-4">4</text>
+<text x="240" y="207" text-anchor="middle" font-family="Georgia,serif" font-size="78" fill="#23503e" id="ball-5">5</text>
+<text x="240" y="207" text-anchor="middle" font-family="Georgia,serif" font-size="78" fill="#23503e" id="ball-6">6</text>
+<text x="240" y="207" text-anchor="middle" font-family="Georgia,serif" font-size="78" fill="#23503e" id="ball-7">7</text></g>
+<circle cx="240" cy="181" r="95"/>
+<path d="M227 44L240 23L253 44L240 65Z M226 330L240 315L254 330L240 345Z" fill="url(#lines)"/>
+</g></svg>
