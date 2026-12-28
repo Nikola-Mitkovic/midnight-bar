@@ -8,16 +8,25 @@ body[data-room="lounge"] {
 }
 body .intro {padding:32px 12px 22px}
 .intro h1 {font-size:clamp(44px,6vw,86px);margin:8px 0}
-.salon {width:min(94%,1060px);margin:0 auto 52px;text-align:center}
+.salon {width:min(94%,1080px);margin:0 auto 52px;text-align:center}
 .modes,.settings,.aim,.cue-controls,#board-pick,#match {display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-.modes {margin:0 auto 18px;gap:4px}
+.game-bar {display:flex;justify-content:center;align-items:center;gap:18px;margin:0 auto 18px}
+.modes {gap:5px}
+#fullscreen {
+  display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;
+  padding:9px 14px;border-radius:5px;border:1px solid var(--line);
+  background:#06151152;color:var(--gold);font:15px Georgia
+}
+#fullscreen:hover {border-color:var(--gold);color:var(--cream)}
+#fullscreen[aria-pressed=false] path:last-child,#fullscreen[aria-pressed=true] path:first-child {display:none}
 .modes button,.aim button {
   background:#122c25;border:1px solid #96764c;border-radius:5px;
   color:var(--cream);font:16px Georgia;min-height:44px;padding:10px 20px;
 }
 .modes button[aria-pressed=true] {background:linear-gradient(#7b3d40,#492127);border:1px solid #e3c382;box-shadow:inset 0 0 0 3px #492127,inset 0 0 0 4px #b99561}
-.cloth {width:min(100%,132svh);margin:auto}
-#pool {display:block;width:100%;aspect-ratio:1112/612;touch-action:pan-y;cursor:crosshair;filter:drop-shadow(0 12px 14px #0008);border-radius:5%}
+.cloth {width:min(100%,127svh);margin:auto}
+#pool {display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair;filter:drop-shadow(0 14px 13px #010a08b0);border-radius:5%}
+.salon[data-mode=lucky] #pool {cursor:default}
 .console {margin:18px auto 0;max-width:850px}
 .cue-controls {gap:18px;font:italic 18px Georgia}
 #power {width:min(28vw,260px);accent-color:#d9b97e;height:44px;margin:0}
@@ -32,7 +41,14 @@ body .intro {padding:32px 12px 22px}
 .salon details {margin:18px auto;text-align:left;max-width:700px;font:16px/1.6 Georgia;color:var(--muted)}
 .salon summary {text-align:center;color:var(--gold);cursor:pointer;padding:10px}
 .salon button:disabled {opacity:.55;cursor:default}
+@media(max-width:820px){
+ .game-bar {gap:8px}
+ .modes button {padding-inline:12px}
+}
 @media(max-width:650px){
+ .salon:not(.expanded) #fullscreen {display:none}
+ .modes {display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:430px}
+ .game-bar {margin:0 10px 12px}
  .modes button {font-size:clamp(12px,3.45vw,16px);padding:8px 6px;flex:auto}
  .cue-controls {display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;max-width:410px;margin:auto}
  #power {width:100%;min-width:0}
@@ -43,7 +59,7 @@ body .intro {padding:32px 12px 22px}
  .console,.salon details,#notice {padding-inline:10px}
 }
 @media(orientation:landscape) and (max-height:540px){
- .table-area {display:grid;grid-template-columns:minmax(0,1fr) 186px;gap:10px;align-items:center}
+ .table-area {display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:10px;align-items:center}
  .cloth {width:min(100%,164svh)}
  .console {margin:0}
  .cue-controls,.settings {display:flex;gap:4px}
@@ -70,6 +86,36 @@ body .salon [hidden] {display:none}
 #match .current {background:#592631;color:#ffe5b7;border-color:var(--gold)}
 #match .current strong::before {content:'◆ ';color:var(--gold)}
 #board-pick button {padding:12px 18px;border:3px double #bd9e6c;background:#4c2128;color:var(--cream);font:18px Georgia;border-radius:5px}
+.salon[data-mode=rotation] #match {gap:16px}
+.salon[data-mode=rotation] #match strong {font-style:normal;color:#ffe3aa}
+.salon[data-mode=lucky] :is(.settings,.aim,#power,[for=power]) {display:none}
+.salon[data-mode=lucky] .turn {
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 24px;
+  margin:18px auto 0;padding:12px 0;border-block:1px solid var(--line);max-width:850px
+}
+.salon[data-mode=lucky] .console {margin:0;padding:0;border:0;background:none}
+.salon[data-mode=lucky] .cue-controls {display:flex}
+.salon[data-mode=lucky] #shoot {min-width:182px}
+.salon[data-mode=lucky] .readout {display:grid;place-items:center;width:min(100%,390px);min-height:74px}
+.salon[data-mode=lucky] #notice {font-size:17px;max-width:360px;text-wrap:balance;margin:0}
+.salon[data-mode=lucky] .readout:has(#board-pick button) #notice {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)
+}
+.salon[data-mode=lucky] #board-pick button {
+  display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 12px;
+  color:#482316;background:linear-gradient(120deg,#f8efd8,#eddbb5);
+  line-height:1.2;text-align:left;text-wrap:balance;max-width:450px
+}
+.salon[data-mode=lucky] #board-pick img {width:78px;height:64px;object-fit:contain}
+.salon[data-mode=lucky] #board-pick small {display:block;color:#723236;margin-top:5px;font:700 10px/1.2 Arial;letter-spacing:1.3px;text-transform:uppercase}
+.salon[data-mode=lucky] #board-pick button:hover {border-color:#f9cf7d;box-shadow:0 0 16px #eab46747}
+@media(max-width:1240px) {
+ body.pool-in-view #kitchen-top {visibility:hidden}
+}
+@media(max-width:420px) {
+ .salon[data-mode=lucky] #board-pick button {font-size:16px;padding:6px 8px;gap:7px}
+ .salon[data-mode=lucky] #board-pick img {width:64px}
+}
 .counter,.card-category span.counter:first-child {
   display:inline-grid;vertical-align:middle;place-items:center;
   background:radial-gradient(circle at 31% 20%,#ffffff80,transparent 33%,#0002 60%,#0008),var(--band,var(--paint));
@@ -87,8 +133,93 @@ body section.menu .toolbar {grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:950px){body section.menu .toolbar {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px) and (orientation:portrait){
  .cloth {width:min(100%,36svh)}
- #pool {aspect-ratio:612/1112}
  .salon .console {margin-top:8px;padding-block:6px}
  #match .counter {width:24px;height:24px}
+}
+@media(orientation:landscape) and (max-height:540px) and (pointer:coarse) {
+ .salon:not(.expanded) #fullscreen {display:none}
+ .salon:not(.expanded) .game-panel {max-height:92svh;overflow:auto}
+ .salon[data-mode=lucky] #board-pick button {flex-wrap:wrap}
+}
+/* The table and the controls share one fullscreen surface. Resizing this
+   view never replaces the canvas or restarts a shot. */
+body:has(.salon.expanded) {overflow:hidden;overflow-anchor:none}
+body:has(.salon.expanded) :is(.collection-header,.intro,.menu,.closing,footer,.kitchen-top,.skip) {visibility:hidden}
+.salon.expanded {
+  position:fixed;inset:0;z-index:1000;width:100%;max-width:none;height:100dvh;
+  padding:clamp(10px,1vw,20px);margin:0;
+  background:radial-gradient(ellipse at 42% 48%,#2e5344,#102c25 60%,#061814);
+  display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px
+}
+.expanded .game-bar {width:100%;justify-content:space-between;gap:8px;margin:0}
+.expanded .table-area {
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(226px,16vw,288px);
+  grid-template-rows:minmax(0,1fr);gap:clamp(12px,1vw,22px);align-items:stretch
+}
+.expanded .cloth {container-type:size;display:grid;place-items:center;width:100%;margin:0;min-width:0}
+.expanded #pool {width:min(100cqw,177.64cqh);max-width:100%;touch-action:none}
+.expanded .game-panel {overflow-y:auto;scrollbar-width:thin}
+@media(min-aspect-ratio:3/2) {
+.expanded .game-panel {
+  display:flex;flex-direction:column;justify-content:safe center;
+  padding:10px;border-left:1px solid var(--line)
+}
+.salon.expanded[data-mode=lucky] .readout {min-height:min(38dvh,330px)}
+.expanded .game-panel>* {flex:none;width:100%}
+.expanded .settings .text-button {padding:6px 9px}
+.expanded .console,.expanded .turn,.salon.expanded[data-mode=lucky] .turn {margin:0;border:0;padding:0;background:none}
+.expanded .cue-controls,.expanded .turn,.salon.expanded[data-mode=lucky] .turn {display:flex;flex-direction:column;gap:10px}
+.expanded #power,.expanded #shoot,.expanded .console {width:100%}
+.expanded .settings {gap:2px 12px;margin-top:6px}
+.expanded #notice {font-size:16px;line-height:1.45;margin:4px auto}
+.expanded #match {margin-top:10px;gap:6px}
+.expanded #match>div {flex-basis:100%;padding:6px}
+.expanded #match .counter {width:24px;height:24px}
+.expanded .game-panel details {font-size:14px;padding-top:4px;border-top:1px solid var(--line);margin:16px 0 0}
+.expanded #board-pick button {width:100%;font-size:16px;padding:7px}
+.salon.expanded[data-mode=lucky] #board-pick button {flex-direction:column;text-align:center;padding:12px 8px}
+.salon.expanded[data-mode=lucky] #board-pick img {order:-1;width:100%;height:min(20dvh,165px)}
+}
+@media(max-width:820px) {
+ .expanded .modes button {font-size:14px;padding-inline:6px}
+ .expanded #fullscreen {font-size:14px;padding-inline:8px}
+}
+/* On squarer displays the control strip fits below the cloth. */
+@media(aspect-ratio < 3/2) {
+ .expanded .table-area {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px}
+ .expanded .game-panel {max-height:max(152px,20dvh)}
+ .salon.expanded .console,.expanded #match,.expanded #notice,.expanded details {margin-block:0}
+ .salon.expanded .console {padding-block:4px;border:none}
+ .expanded .cue-controls {gap:10px}
+ .salon.expanded[data-mode=lucky] .turn {margin-top:0;padding-block:4px;border:0;min-height:86px}
+ .expanded #match {gap:4px}
+ .expanded #match>div {padding:5px}
+ .expanded details {margin-inline:auto}
+ .expanded details[open] {max-width:650px}
+}
+@media(min-width:850px) and (6/5 < aspect-ratio < 3/2) {
+ .salon.expanded:not([data-mode=lucky]) .game-panel {
+   display:grid;grid-template-columns:1.55fr 1fr;gap:4px 16px;align-content:start
+ }
+ .expanded .turn {grid-row:1 / span 2}
+ .expanded #power {width:min(13vw,180px)}
+ .expanded .aim {gap:6px}
+ .expanded #shoot {min-width:128px;padding-inline:8px}
+ .expanded #notice {font-size:15px}
+ .expanded #match strong {font-size:14px}
+ .expanded #match .counter {width:24px;height:24px}
+ .expanded #match:empty {display:flex}
+}
+@media(max-width:849px) and (6/5 < aspect-ratio < 3/2) {
+ .expanded .game-panel {max-height:32dvh}
+ .expanded .console .cue-controls {display:flex}
+ .expanded #power {width:20vw}
+ .expanded #notice {font-size:15px}
+}
+@media(max-aspect-ratio:6/5) {
+ .expanded .game-panel {max-height:37dvh}
+}
+@media(max-width:600px) and (orientation:portrait) {
+ .expanded #pool {width:min(100cqw,56.29cqh)}
 }
 @media(max-width:440px){body section.menu .toolbar{grid-template-columns:1fr}}

@@ -4,23 +4,35 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102c26">
 <meta name="description" content="Play pool for thirty club sandwiches, sliders and melts.">
 <title>Midnight Lounge — The Billiard Room</title>
-<link rel="stylesheet" href="../sweets/sweets.css?v=2"><script src="../recipe-units.js?v=2" defer></script><script src="../artwork-image.js?v=13" defer></script><script src="recipes.js" defer></script><script src="../recipe-dialog.js?v=1" defer></script><script src="../kitchen-menu.js?v=4" defer></script><script src="physics.js" defer></script><script src="rules.js" defer></script><script src="table.js" defer></script><script src="game.js" defer></script>
-<link rel="stylesheet" href="../collection.css?v=5"><link rel="stylesheet" href="../recipe-dialog.css?v=2"><link rel="stylesheet" href="lounge.css"></head>
+<link rel="stylesheet" href="../sweets/sweets.css?v=2"><script src="../recipe-units.js?v=2" defer></script><script src="../artwork-image.js?v=13" defer></script><script src="recipes.js" defer></script><script src="../recipe-dialog.js?v=1" defer></script><script src="../kitchen-menu.js?v=4" defer></script>
+<script src="physics.js?v=2" defer></script><script src="rules.js?v=2" defer></script><script src="balls.js?v=1" defer></script><script src="table.js?v=2" defer></script><script src="game.js?v=2" defer></script>
+<link rel="stylesheet" href="../collection.css?v=5"><link rel="stylesheet" href="../recipe-dialog.css?v=2"><link rel="stylesheet" href="lounge.css?v=2"></head>
 <body id="top" data-room="lounge">
 <a class="skip" href="#menu">Skip to savoury menu</a>
 <header class="collection-header"><a class="brand" href="#top"><span aria-hidden="true">◈</span> MIDNIGHT <small>THE BILLIARD ROOM</small></a><nav class="room-navigation" aria-label="Midnight Club rooms"><a class="room-door to-club" href="../"><span aria-hidden="true">◆</span> The Club</a><a class="room-door to-bar" href="../bar/"><span aria-hidden="true">♠</span> Midnight Bar</a><a class="room-door to-cafe" href="../coffee/"><span aria-hidden="true">☕</span> Midnight Café</a><a class="room-door to-sweets" href="../sweets/"><span aria-hidden="true">◈</span> Midnight Sweets</a><a class="room-door to-bites" href="../bites/"><span aria-hidden="true">◎</span> Midnight Bites</a><a class="room-door to-lounge" href="../lounge/" aria-current="page"><span aria-hidden="true">⑧</span> Midnight Lounge</a></nav><nav class="local-navigation" aria-label="On this page"><a href="#menu">Lounge menu ↓</a></nav></header>
 <main>
 <section class="intro"><p class="eyebrow">THE BILLIARD ROOM</p><h1>Midnight <em>Lounge.</em></h1></section>
 <section class="salon" aria-label="Pool table">
+<div class="game-bar">
 <div class="modes" role="group" aria-label="Game mode">
 <button data-mode="lucky" aria-pressed="true">The Lucky Break</button>
 <button data-mode="practice" aria-pressed="false">Free Practice</button>
 <button data-mode="eight" aria-pressed="false">Eight-Ball</button>
+<button data-mode="rotation" aria-pressed="false">Solo Rotation</button>
+</div>
+<button type="button" id="fullscreen" aria-pressed="false">
+<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+<path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/>
+<path d="M8 2v6H2m16 0h-6V2m0 16v-6h6M2 12h6v6"/>
+</svg><span>Full screen</span>
+</button>
 </div>
 <div class="table-area">
 <div class="cloth">
-<canvas id="pool" width="2224" height="1224" tabindex="0" aria-label="Pool table. Aim with arrow keys, hold Shift for fine aim. Press Enter to shoot. Escape restores your aim." aria-describedby="advice"></canvas>
+<canvas id="pool" width="2288" height="1288" tabindex="0" aria-label="Pool table" aria-describedby="notice"></canvas>
 </div>
+<div class="game-panel">
+<div class="turn">
 <div class="console">
 <div class="cue-controls">
 <label for="power">Power <output id="strength">90%</output></label>
@@ -32,19 +44,25 @@
 <label hidden id="discovery"><input type="checkbox" id="discover" checked> Recipes</label>
 <button id="reset" class="text-button">New break ↻</button></div>
 </div>
-</div>
-<div id="match"></div>
+<div class="readout">
 <p id="notice" role="status"></p>
 <div id="board-pick"></div>
+</div>
+</div>
+<div id="match"></div>
 <details><summary>How to play</summary>
+<p><strong>The Lucky Break.</strong> Choose Break the rack for a house-aimed shot. The ball that drops picks your sandwich. Select the result to open the recipe or break again for a fresh rack. Each ball comes up once per round of fifteen, with the other recipe in the next round.</p>
 <p id="advice">Tap the cloth or drag to aim from the white ball. Use the aim buttons for small adjustments. Set power and choose Take shot. With the table focused, use the arrow keys, Shift for fine aim, Enter to shoot and Escape to undo an aim adjustment.</p>
 <p>On a scratch, tap a free spot or move the white ball with the arrow keys. Confirm placement before aiming. Switching modes starts a fresh rack.</p>
-<p>Lucky Break draws one of two sandwiches per numbered ball. The black eight holds the house signatures. Keep shooting or start a new break. Free Practice lets you play without turns and switch recipe suggestions off.</p>
+<p><strong>Free Practice.</strong> Play without turns and switch recipe suggestions on or off.</p>
+<p><strong>Solo Rotation.</strong> Pocket balls 1 through 15 in as few shots as you can. The gold ring marks your next ball. Combinations count in the order the balls fall. Balls pocketed out of order return to the cloth. A scratch gives you ball in hand and you keep any correctly pocketed balls.</p>
 <h3>Eight-Ball · House rules</h3>
 <p>Player One breaks. The first solid or stripe pocketed on a legal shot, including the break, sets the groups. Strike your group first and pot one of yours to stay at the table. A legal miss passes the turn. Opposing balls stay down.</p>
 <p>A scratch, missing all balls, hitting the wrong group first, or failing to pot a ball or reach a cushion after contact gives the other player ball in hand anywhere. On an open table either group may be struck first, except the eight.</p>
 <p>Clear your group before the shot on the eight. Pocket it legally in any pocket to win. An early eight, including on the break, or a foul while sinking it loses the game.</p>
 </details>
+</div>
+</div>
 </section>
 <section class="menu" id="menu" aria-labelledby="menu-title">
 <div class="menu-heading"><div><p class="eyebrow">THE LOUNGE MENU</p><h2 id="menu-title">The sandwich <em>book.</em></h2></div><p>Two recipes for every ball. The eight keeps the house signatures.</p></div>
